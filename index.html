@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DGO × NFL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a broadcast opening title — confident, live, built for a big screen in a meeting room.
+   IDEA: the match-night broadcast open: lockup, floodlit pitch, "live" bug and a countdown strip.
+   PICTURE: a floodlit pitch in perspective; every DGO service feeds one hub on the centre spot.
+   COLOUR and TYPE: NFL night navy #0e1726 as the ground, DGO violet→pink→red gradient as the one accent; Questrial throughout.
+   LAYOUT: full-screen slides (one for now), lockup on top, pitch as the stage, services flanking it, kick-off strip at the foot. */
+:root{color-scheme:dark;--bg:#0e1726;--bg2:#0a111d;--ink:#f3f5fa;--mute:#9aa6bd;--line:rgba(255,255,255,.12);--v:#8b5cf6;--p:#e94fd0;--r:#f2452e;--grad:linear-gradient(90deg,#8b5cf6,#e94fd0 50%,#f2452e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg2);color:var(--ink);font:16px/1.5 Questrial,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.deck{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
+.slide{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden}
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:10px}
+.dots button{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;padding:0;cursor:pointer;transition:all .3s}
+.dots button[aria-current=true]{background:#fff;height:28px;border-radius:6px}
+@media (max-width:600px){.dots{display:none}.deck{scroll-snap-type:y proximity}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="dots" id="dots" aria-label="Pages"></nav>
+<main class="deck" id="deck">
+
+<style>
+.open{background:var(--bg2)}
+.bgimg{position:absolute;inset:-2%;background:url("stadium.webp") center 25%/cover no-repeat;opacity:.5;z-index:0;animation:kb 28s ease-in-out infinite alternate,fadebg 1.6s ease forwards}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+@keyframes fadebg{from{opacity:0}to{opacity:.5}}
+.open>*:not(.bgimg){position:relative;z-index:2}
+.open::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:sweep 9s ease-in-out 2s infinite}
+@keyframes sweep{0%{background-position:120% 0}45%,100%{background-position:-20% 0}}
+.open::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,13,23,.82) 0%,rgba(8,13,23,.5) 34%,rgba(8,13,23,.05) 58%,rgba(8,13,23,.12) 78%,rgba(8,13,23,.8) 100%),radial-gradient(40% 35% at 15% 5%,rgba(139,92,246,.25),transparent 70%),radial-gradient(40% 35% at 85% 5%,rgba(242,69,46,.18),transparent 70%);pointer-events:none}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fromR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-90deg)}70%{transform:scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:200% 0}}
+.marks>img:first-child{animation:fromL .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.marks .x{animation:pop .7s ease .55s both}
+.marks .nfl-logo{animation:fromR .9s cubic-bezier(.2,.8,.2,1) .15s both}
+h1 .l1{display:inline-block;animation:up .8s ease .7s both}
+h1 span:not(.l1){display:inline-block;background-size:200% 100%!important;animation:up .8s ease .95s both,shimmer 6s linear 2s infinite}
+.sub{animation:up .8s ease 1.2s both}
+.top{animation:up .6s ease both}
+.strip{animation:up .8s ease 1.5s both}
+.credit{margin:0;position:absolute;right:max(4vw,16px);bottom:calc(100% + 8px);font-size:13px;color:rgba(255,255,255,.6)}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px max(4vw,16px) 0;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.live b{display:inline-flex;align-items:center;gap:8px;background:#e0262b;color:#fff;font-weight:400;padding:5px 12px 5px 10px;border-radius:4px;letter-spacing:.04em}
+.live b i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.fs{font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.fs:hover{background:rgba(255,255,255,.12)}.fs:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+
+.lock{position:relative;text-align:center;padding:clamp(18px,3.5vh,44px) max(4vw,16px) 0}
+.kick{margin:0 0 clamp(14px,2.4vh,26px);color:var(--mute);font-size:clamp(14px,1.3vw,17px)}
+.marks{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,44px)}
+.marks img{height:clamp(44px,8.5vh,92px);width:auto;display:block}
+.x{font-size:clamp(34px,5vw,64px);line-height:1;color:var(--mute);transform:translateY(-.04em)}
+.marks .nfl-logo{height:clamp(48px,9.5vh,100px)}
+h1{margin:clamp(16px,3vh,32px) auto 0;max-width:32ch;font-weight:400;font-size:clamp(30px,4.6vw,62px);line-height:1.06;text-wrap:balance;letter-spacing:-.01em}
+h1 span:not(.l1){background:linear-gradient(90deg,#8b5cf6,#e94fd0 25%,#f2452e 50%,#e94fd0 75%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:clamp(10px,1.8vh,18px) auto 0;max-width:62ch;color:#c3cbdb;text-shadow:0 1px 12px rgba(0,0,0,.9);font-size:clamp(15px,1.35vw,18px);text-wrap:balance}
+
+.stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);align-items:center;gap:clamp(8px,1.5vw,24px);padding:clamp(8px,2vh,24px) max(4vw,16px) 30px;min-height:260px}
+.svc{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.svc.r{align-items:flex-end}
+.chip{position:relative;display:flex;align-items:center;gap:12px;background:rgba(10,17,29,.78);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:clamp(14px,1.15vw,16px);line-height:1.25;width:100%;max-width:260px;backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);animation:in .6s ease forwards}
+.svc.r .chip{flex-direction:row-reverse;text-align:right}
+.svc.l .chip{animation-name:fromL}.svc.r .chip{animation-name:fromR}
+.chip{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.chip:hover{transform:translateY(-3px);border-color:rgba(233,79,208,.6);box-shadow:0 10px 30px rgba(233,79,208,.18)}
+.chip i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(242,69,46,.3))}
+.chip svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip::after{content:"";position:absolute;top:50%;height:2px;width:clamp(16px,4vw,72px);background:linear-gradient(90deg,transparent,#e94fd0,transparent) no-repeat,linear-gradient(90deg,rgba(233,79,208,.5),transparent);background-size:40% 100%,100% 100%;animation:feed 2.4s linear infinite}
+@keyframes feed{from{background-position:-60% 0,0 0}to{background-position:160% 0,0 0}}
+.svc.l .chip::after{left:100%}
+.svc.r .chip::after{right:100%;transform:scaleX(-1)}
+@keyframes in{to{opacity:1;transform:none}}
+.pitch{position:relative;align-self:stretch;height:100%;min-height:240px;display:grid;place-items:center}
+.play{position:relative;display:grid;justify-items:center;gap:12px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;animation:pop .8s ease 1.9s both;padding:8px}
+.play .btn{position:relative;width:clamp(72px,7vw,96px);aspect-ratio:1;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 12px 40px rgba(233,79,208,.45);transition:transform .3s ease}
+.play .btn::before,.play .btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e94fd0;animation:ring 2.4s ease-out infinite}
+.play .btn::after{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.play svg{width:38%;height:38%;margin-left:8%;fill:#fff}
+.play span{font-size:15px;background:rgba(10,17,29,.7);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.play:hover .btn{transform:scale(1.08)}
+.play:focus-visible{outline:2px solid var(--p);outline-offset:6px;border-radius:16px}
+
+.strip{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);border-top:1px solid var(--line);background:rgba(10,17,29,.85)}
+.strip>div{padding:clamp(12px,2vh,20px) max(2vw,14px);border-left:1px solid var(--line)}
+.strip>div:first-of-type{border-left:0;padding-left:max(4vw,16px)}
+.strip b{display:block;font-weight:400;font-size:clamp(22px,2.4vw,34px);line-height:1.1;white-space:nowrap}
+.strip span{color:var(--mute);font-size:14px}
+.strip .cd{background:linear-gradient(90deg,rgba(139,92,246,.18),rgba(242,69,46,.14))}
+.cd b{font-variant-numeric:tabular-nums}
+.cd b em{font-style:normal;color:var(--mute);font-size:.55em;margin:0 .35em 0 .1em}
+
+@media (max-width:900px){
+ .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p p" "l r";align-items:start}
+ .pitch{grid-area:p;min-height:200px;height:30vh}
+ .svc.l{grid-area:l}.svc.r{grid-area:r;align-items:stretch}
+ .svc.r .chip{flex-direction:row;text-align:left}
+ .chip{max-width:none}.chip::after{display:none}
+ .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strip>div{border-top:1px solid var(--line)}
+ .strip>div:nth-of-type(odd){border-left:0;padding-left:max(4vw,16px)}
+ .strip .cd{grid-column:1/-1;border-left:0;padding-left:max(4vw,16px)}
+}
+@media (max-width:520px){.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "l" "r"}.fs{display:none}.marks img{height:38px}.marks .nfl-logo{height:42px}}
+</style>
+
+<section class="slide open" id="opening" aria-label="DGO and NFL opening">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="top">
+  <div class="live"><b><i></i>LIVE</b>Partnership Proposal · Nepal Football League Season 1</div>
+  <button class="fs" id="fs" type="button">Full screen</button>
+ </div>
+
+ <div class="lock">
+  <div class="marks">
+   <img src="dgo-logo.webp" alt="DGO">
+   <span class="x" aria-hidden="true">×</span>
+   <img class="nfl-logo" src="nfl-logo.webp" alt="Nepal Football League">
+  </div>
+  <h1><span class="l1">One Partner to Take Nepal's League</span> <span>to the Next Level</span></h1>
+  <p class="sub">Broadcast, streaming, TV distribution, sponsorship, events and promotion, delivered end to end by DGO, from the pitch to every screen in Nepal.</p>
+ </div>
+
+ <div class="stage">
+  <div class="svc l">
+   <div class="chip" style="animation-delay:1.3s"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 11l6-3v8l-6-3"/></svg></i>Live Broadcast &amp; Production</div>
+   <div class="chip" style="animation-delay:1.45s"><i><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 6.5l3 2-3 2z"/></svg></i>Streaming on DGO</div>
+   <div class="chip" style="animation-delay:1.6s"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 22h8M12 18v4"/></svg></i>TV Distribution</div>
+  </div>
+
+  <div class="pitch">
+   <button class="play" type="button" data-go="why" aria-label="Go to Why DGO"><i class="btn"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg></i><span>Why DGO</span></button>
+  </div>
+
+  <div class="svc r">
+   <div class="chip" style="animation-delay:1.3s"><i><svg viewBox="0 0 24 24"><path d="M3 12l5 5L21 4"/><path d="M3 20h18"/></svg></i>Sponsorship &amp; Partner Sales</div>
+   <div class="chip" style="animation-delay:1.45s"><i><svg viewBox="0 0 24 24"><path d="M4 21V4h11l-1.5 4L15 12H4"/></svg></i>Launch, Auction &amp; Events</div>
+   <div class="chip" style="animation-delay:1.6s"><i><svg viewBox="0 0 24 24"><path d="M3 10v4h4l6 5V5L7 10z"/><path d="M17 9a4 4 0 010 6"/></svg></i>Branding &amp; Promotion</div>
+  </div>
+ </div>
+
+ <div class="strip">
+  <p class="credit">Photo: Shresh Shrestha Photography</p>
+  <div><b data-to="10">10</b><span>Clubs</span></div>
+  <div><b data-to="7">7</b><span>Host Cities</span></div>
+  <div><b data-to="94">94</b><span>Matches</span></div>
+  <div><b>13 Feb</b><span>2027 Kick-off, Kathmandu</span></div>
+  <div class="cd"><b id="cd">— <em>days</em></b><span>To Kick-off</span></div>
+ </div>
+</section>
+
+<style>
+.why{background:radial-gradient(60% 50% at 0% 0%,rgba(139,92,246,.22),transparent 70%),radial-gradient(50% 45% at 100% 100%,rgba(242,69,46,.16),transparent 70%),var(--bg);padding:0 max(4vw,16px) clamp(20px,3vh,36px)}
+.why .ghost{position:absolute;inset:0;background:url("stadium.webp") center/cover;opacity:.08;filter:blur(6px) saturate(.6);pointer-events:none}
+.why>*{position:relative}
+.wtop{display:flex;align-items:center;justify-content:flex-end;padding:22px 0 0}
+.wtop .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.wtop .mini img{height:26px;width:auto}
+.why h2{margin:clamp(26px,5vh,56px) 0 0;text-align:center;font-weight:400;font-size:clamp(40px,5.2vw,76px);line-height:1.02}
+.why h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);margin-top:clamp(14px,2.6vh,30px);align-content:stretch;max-height:410px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,20px);padding:clamp(18px,3vh,32px) 16px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);text-align:center;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.tile:hover{transform:translateY(-8px);border-color:rgba(233,79,208,.55);box-shadow:0 22px 60px rgba(139,92,246,.25)}
+.tile svg{width:min(100%,clamp(130px,17vw,250px));height:auto;overflow:visible}
+.tile h3{margin:0;font-weight:400;font-size:clamp(18px,1.75vw,26px);line-height:1.2;text-wrap:balance;max-width:14em}
+.stages{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:stretch;margin-top:clamp(14px,2.6vh,28px)}
+.stages h4{margin:0;align-self:center;font-weight:400;font-size:clamp(16px,1.4vw,20px);color:var(--mute);line-height:1.25;max-width:9em}
+.ev{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);padding:clamp(12px,1.8vh,18px) clamp(14px,1.6vw,22px);border-radius:20px;background:rgba(10,17,29,.75);border:1px solid var(--line);position:relative;overflow:hidden}
+.ev::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.08) 50%,transparent 65%);background-size:250% 100%;animation:sweep 7s ease-in-out infinite;pointer-events:none}
+.ev .logo{flex:none;width:clamp(56px,5vw,76px);aspect-ratio:1;border-radius:16px;background:#fff;display:grid;place-items:center;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ev .logo img{max-width:100%;max-height:100%;display:block}
+.ev b{display:block;font-weight:400;font-size:clamp(20px,2vw,30px);line-height:1.1}
+.ev span{color:var(--mute);font-size:14px}
+.swipe{position:relative;margin:clamp(14px,2.4vh,26px) auto 0;width:min(100%,560px);height:64px;border-radius:999px;background:rgba(10,17,29,.8);border:1px solid rgba(233,79,208,.45);box-shadow:0 0 0 6px rgba(139,92,246,.08),0 14px 40px rgba(0,0,0,.35);user-select:none;touch-action:none;overflow:hidden}
+.swipe .fill{position:absolute;inset:0 auto 0 0;width:64px;border-radius:999px;background:var(--grad);opacity:.35}
+.swipe .lbl{position:absolute;inset:0;display:grid;place-items:center;padding:0 24px 0 80px;font-size:clamp(15px,1.3vw,18px);background:linear-gradient(90deg,#9aa6bd 0%,#9aa6bd 40%,#fff 50%,#9aa6bd 60%,#9aa6bd 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glint 2.8s linear infinite;pointer-events:none;white-space:nowrap}
+@keyframes glint{from{background-position:150% 0}to{background-position:-100% 0}}
+.swipe .knob{position:absolute;left:4px;top:4px;width:56px;height:56px;border-radius:50%;border:0;background:var(--grad);display:grid;place-items:center;cursor:grab;box-shadow:0 6px 20px rgba(233,79,208,.5);touch-action:none}
+.swipe .knob:active{cursor:grabbing}
+.swipe .knob:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.swipe .knob svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.swipe.snap .knob,.swipe.snap .fill{transition:transform .35s ease,width .35s ease}
+/* illustration motion */
+.bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.slide.in .bar{transform:scaleY(1)}
+.wave{animation:wave 2s ease-out infinite;transform-box:fill-box;transform-origin:left center}
+.wave.w2{animation-delay:.5s}.wave.w3{animation-delay:1s}
+@keyframes wave{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.rec{animation:blink 1.2s ease-in-out infinite}
+.spark{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark.s2{animation-delay:.7s}.spark.s3{animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.slide.in .rv{opacity:1;transform:none}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stages h4{grid-column:1/-1;max-width:none}}
+@media (max-width:560px){.stages{grid-template-columns:minmax(0,1fr)}.tile svg{width:110px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.bar{transform:none}}
+</style>
+
+<section class="slide why" id="why" aria-label="Why DGO">
+ <div class="ghost" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">Why <span>DGO?</span></h2>
+
+ <div class="tiles">
+  <article class="tile rv" style="transition-delay:.15s">
+   <svg viewBox="0 0 200 160" aria-hidden="true">
+    <rect x="20" y="118" width="48" height="30" rx="4" fill="#3a2a66"/><rect x="76" y="98" width="48" height="50" rx="4" fill="#5b3aa8"/><rect x="132" y="128" width="48" height="20" rx="4" fill="#2c2350"/>
+    <g class="float"><path d="M78 30h44v18a22 22 0 01-44 0z" fill="url(#tg)"/><path d="M78 34H64v6a14 14 0 0014 14M122 34h14v6a14 14 0 01-14 14" fill="none" stroke="url(#tg)" stroke-width="5"/><rect x="95" y="70" width="10" height="12" fill="#e94fd0"/><rect x="84" y="82" width="32" height="10" rx="3" fill="url(#tg)"/></g>
+    <path class="spark" d="M48 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/><path class="spark s2" d="M156 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/><path class="spark s3" d="M160 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f2b6e8"/>
+    <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#e94fd0"/><stop offset="1" stop-color="#f2452e"/></linearGradient></defs>
+   </svg>
+   <h3>Establishing Successful Leagues</h3>
+  </article>
+
+  <article class="tile rv" style="transition-delay:.28s">
+   <svg viewBox="0 0 200 160" aria-hidden="true">
+    <path d="M20 148h160" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+    <rect class="bar" x="30" y="108" width="24" height="40" rx="4" fill="#3a2a66" style="transition-delay:.3s"/>
+    <rect class="bar" x="66" y="86" width="24" height="62" rx="4" fill="#5b3aa8" style="transition-delay:.45s"/>
+    <rect class="bar" x="102" y="62" width="24" height="86" rx="4" fill="#b34fd8" style="transition-delay:.6s"/>
+    <rect class="bar" x="138" y="34" width="24" height="114" rx="4" fill="url(#tg)" style="transition-delay:.75s"/>
+    <path d="M30 96L78 70l36-16 44-30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
+    <path d="M150 18l14 4-6 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="float"><circle cx="42" cy="40" r="16" fill="#f2452e"/><text x="42" y="46" text-anchor="middle" font-size="15" fill="#fff" font-family="Questrial, sans-serif">Rs</text></g>
+   </svg>
+   <h3>Sports Business Know-How</h3>
+  </article>
+
+  <article class="tile rv" style="transition-delay:.41s">
+   <svg viewBox="0 0 200 160" aria-hidden="true">
+    <g class="float"><path d="M40 66v28h22l46 30V36L62 66z" fill="url(#tg)"/><rect x="58" y="94" width="16" height="34" rx="5" fill="#5b3aa8"/></g>
+    <path class="wave" d="M122 58a30 30 0 010 44" fill="none" stroke="#e94fd0" stroke-width="5" stroke-linecap="round"/>
+    <path class="wave w2" d="M136 44a50 50 0 010 72" fill="none" stroke="#c45ae0" stroke-width="5" stroke-linecap="round"/>
+    <path class="wave w3" d="M150 30a70 70 0 010 100" fill="none" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="148" y="8" width="44" height="22" rx="5" fill="#fff" opacity=".9"/><rect x="154" y="15" width="32" height="3" rx="1.5" fill="#5b3aa8"/><rect x="154" y="21" width="20" height="3" rx="1.5" fill="#e94fd0"/>
+   </svg>
+   <h3>Sponsorship, Marketing &amp; Promotion</h3>
+  </article>
+
+  <article class="tile rv" style="transition-delay:.54s">
+   <svg viewBox="0 0 200 160" aria-hidden="true">
+    <path d="M70 116l-18 34M100 116v34M130 116l18 34" stroke="#5b3aa8" stroke-width="5" stroke-linecap="round"/>
+    <g class="float"><rect x="40" y="56" width="100" height="60" rx="10" fill="url(#tg)"/><path d="M140 74l30-16v56l-30-16z" fill="#b34fd8"/><circle cx="72" cy="86" r="16" fill="#1b1340"/><circle cx="72" cy="86" r="8" fill="#8b5cf6"/><rect x="96" y="44" width="30" height="12" rx="3" fill="#3a2a66"/></g>
+    <g><rect x="24" y="14" width="58" height="24" rx="6" fill="#e0262b"/><circle class="rec" cx="38" cy="26" r="5" fill="#fff"/><text x="47" y="31" font-size="14" fill="#fff" font-family="Questrial, sans-serif">LIVE</text></g>
+    <path class="wave" d="M156 30a16 16 0 0116 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="wave w2" d="M156 18a28 28 0 0128 28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+   <h3>Live Broadcast &amp; Media Rights</h3>
+  </article>
+ </div>
+
+ <div class="stages">
+  <h4 class="rv" style="transition-delay:.65s">Our Biggest Stages</h4>
+  <div class="ev rv" style="transition-delay:.75s">
+   <span class="logo"><img src="fifa-26.webp" alt="FIFA World Cup 26"></span>
+   <div><b>FIFA World Cup 2026</b><span>Nepal</span></div>
+  </div>
+  <div class="ev rv" style="transition-delay:.85s">
+   <span class="logo"><img src="npl.webp" alt="Nepal Premier League"></span>
+   <div><b>Nepal Premier League 2025</b><span>Cricket</span></div>
+  </div>
+ </div>
+
+ <div class="swipe rv" id="swipe" style="transition-delay:.95s">
+  <span class="fill"></span>
+  <span class="lbl">How Will We Build A Grand NFL</span>
+  <button class="knob" type="button" aria-label="Slide to continue: How Will We Build A Grand NFL"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+ </div>
+</section>
+
+<style>
+.build{background:var(--bg2);padding:0 max(4vw,16px) clamp(20px,3vh,36px)}
+.build .bgimg{opacity:.18;animation:kb 28s ease-in-out infinite alternate}
+.build::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 50% 55%,rgba(8,13,23,.2),rgba(8,13,23,.85)),linear-gradient(180deg,rgba(139,92,246,.16),transparent 45%,rgba(242,69,46,.12))}
+.build>*:not(.bgimg){position:relative;z-index:2}
+.build .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.build .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.build .mini img{height:26px;width:auto}
+.build h2{margin:clamp(26px,5vh,56px) auto 0;text-align:center;font-weight:400;font-size:clamp(34px,4.6vw,68px);line-height:1.04;max-width:20ch;text-wrap:balance}
+.build h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.build .tag{margin:12px 0 0;text-align:center;color:#c3cbdb;font-size:clamp(15px,1.3vw,18px)}
+.track{position:relative;flex:1;display:flex;align-items:center;margin-top:clamp(10px,2vh,24px)}
+.lane{position:relative;width:100%;height:360px}
+.lane>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lane .path{fill:none;stroke:url(#bg3);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1) .3s}
+.lane .ghostp{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4}
+.lane .runner{fill:#fff;filter:drop-shadow(0 0 6px #e94fd0);opacity:0}
+.slide.in .lane .path{stroke-dashoffset:0}
+.slide.in .lane .runner{opacity:1}
+.stations{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0 4px;opacity:0;transform:scale(.6);transition:opacity .5s ease var(--d),transform .6s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.slide.in .st{opacity:1;transform:none}
+.st.up{padding-top:56px}.st.dn{padding-top:200px}
+.st .ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.25),transparent 55%),var(--grad);box-shadow:0 0 0 8px rgba(14,23,38,.9),0 0 0 9px rgba(233,79,208,.45),0 14px 40px rgba(233,79,208,.35);transition:transform .35s ease,box-shadow .35s ease}
+.st .ring svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.st .nm{font-size:clamp(14px,1.2vw,18px);line-height:1.2;text-align:center;text-wrap:balance;max-width:11em;padding:6px 10px;border-radius:10px;background:rgba(10,17,29,.6);transition:background .3s}
+.st:hover .ring{transform:translateY(-6px) scale(1.06)}
+.st:focus-visible{outline:none}.st:focus-visible .ring{box-shadow:0 0 0 8px rgba(14,23,38,.9),0 0 0 11px #fff}
+.slide.in .stations.focus .st{opacity:.3;transition-delay:0s}
+.slide.in .stations.focus .st.on{opacity:1}
+.stations.focus .st.on .ring{transform:scale(1.18);box-shadow:0 0 0 8px rgba(14,23,38,.9),0 0 0 10px #e94fd0,0 20px 60px rgba(233,79,208,.6)}
+.stations.focus .st.on .nm{background:var(--grad)}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 0}
+@media (max-width:1000px){
+ .lane{height:auto}.lane>svg{display:none}
+ .stations{position:static;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}
+ .st.up,.st.dn{padding-top:0}.st .ring{width:84px;height:84px}.st .ring svg{width:38px;height:38px}
+}
+@media (max-width:560px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.st{opacity:1;transform:none}.lane .path{stroke-dashoffset:0}}
+</style>
+
+<section class="slide build" id="build" aria-label="The 7 Pillars of DGO's Scope">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv" style="transition-delay:.1s">The <span>7 Pillars</span> of DGO's Scope</h2>
+ <p class="tag rv" style="transition-delay:.2s">What DGO Delivers, End to End</p>
+
+ <div class="track">
+  <div class="lane">
+   <svg viewBox="0 0 1400 360" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#e94fd0"/><stop offset="1" stop-color="#f2452e"/></linearGradient></defs>
+    <path class="ghostp" d="M0 108 L100.0 108 C200.0 108 200.0 252 300.0 252 C400.0 252 400.0 108 500.0 108 C600.0 108 600.0 252 700.0 252 C800.0 252 800.0 108 900.0000000000001 108 C1000.0 108 1000.0 252 1100.0 252 C1200.0 252 1200.0 108 1300.0 108 L1400 108" vector-effect="non-scaling-stroke"/>
+    <path class="path" id="buildpath" d="M0 108 L100.0 108 C200.0 108 200.0 252 300.0 252 C400.0 252 400.0 108 500.0 108 C600.0 108 600.0 252 700.0 252 C800.0 252 800.0 108 900.0000000000001 108 C1000.0 108 1000.0 252 1100.0 252 C1200.0 252 1200.0 108 1300.0 108 L1400 108" pathLength="1" vector-effect="non-scaling-stroke"/>
+    <circle class="runner" r="5"><animateMotion dur="6s" repeatCount="indefinite" begin="2.5s"><mpath href="#buildpath"/></animateMotion></circle>
+   </svg>
+   <div class="stations" id="stations">
+  <button class="st up" type="button" style="--d:0.50s"><span class="ring"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg></span><span class="nm">Sponsorship Management &amp; Brand Building</span></button>
+  <button class="st dn" type="button" style="--d:0.68s"><span class="ring"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17.5 8.5a5 5 0 010 7M20 6a8.5 8.5 0 010 12"/></svg></span><span class="nm">Marketing &amp; Promotions</span></button>
+  <button class="st up" type="button" style="--d:0.86s"><span class="ring"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-4 4M18.5 11.5l-4 4"/><path d="M10 12L3 19l2 2 7-7"/><path d="M13 21h8"/></svg></span><span class="nm">Auction &amp; Events</span></button>
+  <button class="st dn" type="button" style="--d:1.04s"><span class="ring"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-6z"/><path d="M14 5v2M14 11v2M14 17v2"/></svg></span><span class="nm">Ticket Management</span></button>
+  <button class="st up" type="button" style="--d:1.22s"><span class="ring"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="10" rx="1.5"/><path d="M7 14v7M17 14v7M3 21h18"/><path d="M7 8h6M7 11h10"/></svg></span><span class="nm">Venue Branding</span></button>
+  <button class="st dn" type="button" style="--d:1.40s"><span class="ring"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 15h4"/><path d="M4 21c2-3 3-1 4-2s1-3 3-2"/></svg></span><span class="nm">Media Rights Sales</span></button>
+  <button class="st up" type="button" style="--d:1.58s"><span class="ring"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/><circle cx="7.5" cy="12" r="2"/></svg></span><span class="nm">Broadcast &amp; Production</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bcast{background:var(--bg2);padding:0 max(4vw,16px) clamp(18px,2.6vh,30px)}
+.bcast .bgimg{background-image:url("broadcast-bg.webp");background-position:center 55%;opacity:.5;animation:kb 28s ease-in-out infinite alternate}
+.bcast::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 70%,rgba(8,13,23,.85) 100%),radial-gradient(80% 70% at 50% 55%,rgba(8,13,23,.35),rgba(8,13,23,.8)),linear-gradient(180deg,rgba(139,92,246,.14),transparent 45%,rgba(242,69,46,.12))}
+.bcast>*:not(.bgimg){position:relative;z-index:2}
+.bcast .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.bcast .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.bcast .mini img{height:26px;width:auto}
+.bcast h2{margin:clamp(14px,2.6vh,30px) 0 0;text-align:center;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.bcast h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(14px,1.8vw,28px);margin-top:clamp(14px,2.4vh,28px);align-items:start}
+/* program monitor */
+.mon{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}
+.mon>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 4s ease}
+.mon>img.on{opacity:1;transform:scale(1)}
+.mon .pgm{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:2}
+.mon .pgm b{font-weight:400;font-size:12px;letter-spacing:.06em;padding:4px 9px;border-radius:4px;background:rgba(10,17,29,.8);color:#fff}
+.mon .pgm b.lv{background:#e0262b;display:flex;align-items:center;gap:6px}.mon .pgm b.lv i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+.mon .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px calc(6 * clamp(40px,4.2vw,64px) + 60px) 14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mon .cap b{font-weight:400;font-size:clamp(16px,1.4vw,20px)}.mon .cap span{color:#c3cbdb;font-size:14px;width:100%}
+.mon .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--grad);z-index:3;width:0}
+.mon .prog.run{animation:prog 4s linear forwards}
+@keyframes prog{to{width:100%}}
+.thumbs{position:absolute;right:12px;bottom:12px;z-index:4;display:grid;grid-template-columns:repeat(6,clamp(40px,4.2vw,64px));gap:6px}
+.th{padding:0;border:2px solid rgba(255,255,255,.25);border-radius:6px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:16/9;opacity:.55;transition:opacity .3s,border-color .3s}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th.on,.th:hover{opacity:1;border-color:#e94fd0}
+.th:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.specs div{padding:7px 8px;border-radius:12px;background:rgba(10,17,29,.82);border:1px solid var(--line);text-align:center;font-size:12.5px;line-height:1.25;color:#c3cbdb}
+.specs b{display:block;font-weight:400;font-size:clamp(16px,1.35vw,20px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* right column */
+.panel{border-radius:18px;background:rgba(10,17,29,.72);border:1px solid var(--line);padding:clamp(12px,1.6vh,18px) clamp(14px,1.4vw,20px)}
+.panel h3{margin:0 0 6px;font-weight:400;font-size:15px;color:var(--mute)}
+.pitchv svg{width:100%;height:auto;max-height:clamp(170px,27vh,240px);display:block;margin:0 auto}
+.cm{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.3);transition:opacity .4s ease var(--d),transform .5s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.slide.in .cm{opacity:1;transform:none}
+.fov{opacity:0;transition:opacity .8s ease 1.4s}.slide.in .fov{opacity:1}
+.fov path{animation:pan 6s ease-in-out infinite alternate;transform-origin:50% 0;transform-box:fill-box}
+@keyframes pan{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:#c3cbdb}
+.legend b{font-weight:400;color:#fff}
+.ai{margin-top:clamp(8px,1.2vh,12px);display:grid;gap:6px}
+.ai div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:7px 12px;border-radius:12px;background:rgba(10,17,29,.82);border:1px solid var(--line)}
+.ai i{grid-row:span 2;width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center}
+.ai i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ai b{font-weight:400;font-size:15px}.ai span{font-size:12px;color:#f08ad9;letter-spacing:.02em}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);margin-top:clamp(14px,2.2vh,24px);position:relative}
+.fs4:not(:last-child)::after{content:"";position:absolute;right:calc(-1 * clamp(18px,2.4vw,40px) + 2px);top:50%;width:clamp(14px,1.8vw,30px);height:2px;background:linear-gradient(90deg,rgba(233,79,208,.2),#e94fd0,rgba(233,79,208,.2));background-size:200% 100%;animation:flow 1.6s linear infinite}
+.fs4{position:relative;display:flex;align-items:center;gap:12px}
+.fs4 i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 22px rgba(233,79,208,.35)}
+.fs4 i svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fs4 b{display:block;font-weight:400;font-size:clamp(15px,1.25vw,18px);line-height:1.2}
+.fs4 span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.flowh{margin:clamp(14px,2.2vh,22px) 0 0;font-size:14px;color:var(--mute);text-align:center}
+@media (max-width:1000px){.bgrid{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.fs4::after{display:none}.specs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.mon{overflow:visible;margin-bottom:52px}.mon>img,.mon .cap{border-radius:18px}.mon .prog{display:none}.thumbs{left:0;right:0;bottom:auto;top:calc(100% + 8px);grid-template-columns:repeat(6,minmax(0,1fr))}.mon .cap{padding-right:16px}}
+@media (max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.cm{opacity:1;transform:none}.fov{opacity:1}}
+</style>
+
+<section class="slide bcast" id="broadcast" aria-label="Broadcast Plan">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">Broadcast <span>Plan</span></h2>
+
+ <div class="bgrid">
+  <div class="rv" style="transition-delay:.15s">
+   <div class="mon" id="mon">
+    <img src="bp-main.webp" alt="Live Score Strip" class="on" data-t="Live Score Strip" data-c="Score and clock update themselves"><img src="bp-goal.webp" alt="Goal Graphic" class="" data-t="Goal Graphic" data-c="Fires the moment the scorer taps it" loading="lazy"><img src="bp-namebar.webp" alt="Player Name Bars" class="" data-t="Player Name Bars" data-c="Cards, scorers and substitutions" loading="lazy"><img src="bp-stats.webp" alt="Match Statistics" class="" data-t="Match Statistics" data-c="At half time and full time" loading="lazy"><img src="bp-lineup.webp" alt="Line-Ups & Formation" class="" data-t="Line-Ups & Formation" data-c="Players walking on" loading="lazy"><img src="bp-opener.webp" alt="Matchday Opener" class="" data-t="Matchday Opener" data-c="Over the drone shot of the venue" loading="lazy">
+    <div class="pgm"><b class="lv"><i></i>LIVE</b><b>PGM</b></div>
+    <div class="cap"><b id="capt">Live Score Strip</b><span id="capc">Score and clock update themselves</span></div>
+    <span class="prog" id="prog"></span>
+    <div class="thumbs" id="thumbs"><button type="button" class="th on" data-i="0" aria-label="Live Score Strip"><img src="bp-main.webp" alt=""></button><button type="button" class="th" data-i="1" aria-label="Goal Graphic"><img src="bp-goal.webp" alt=""></button><button type="button" class="th" data-i="2" aria-label="Player Name Bars"><img src="bp-namebar.webp" alt=""></button><button type="button" class="th" data-i="3" aria-label="Match Statistics"><img src="bp-stats.webp" alt=""></button><button type="button" class="th" data-i="4" aria-label="Line-Ups & Formation"><img src="bp-lineup.webp" alt=""></button><button type="button" class="th" data-i="5" aria-label="Matchday Opener"><img src="bp-opener.webp" alt=""></button></div>
+   </div>
+   <div class="specs">
+    <div><b>10 + Drone</b>Cameras</div>
+    <div><b>Full HD</b>50 fps</div>
+    <div><b>4-Angle</b>Replays</div>
+    <div><b>Auto</b>Scoring Graphics</div>
+    <div><b>DGO</b>App · Web · TV</div>
+   </div>
+  </div>
+
+  <div class="rv" style="transition-delay:.3s">
+   <div class="panel pitchv">
+    <h3>Camera Positions</h3>
+    <svg viewBox="0 0 400 258" aria-label="Camera positions on the pitch">
+     <rect x="60" y="0" width="280" height="22" rx="4" fill="#1b2540"/><text x="200" y="15" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">MAIN STAND · HIGH PLATFORM</text>
+     <rect x="20" y="30" width="360" height="200" rx="10" fill="#1d6b42"/>
+     <g fill="rgba(0,0,0,.08)"><rect x="20" y="30" width="45" height="200"/><rect x="110" y="30" width="45" height="200"/><rect x="200" y="30" width="45" height="200"/><rect x="290" y="30" width="45" height="200"/></g>
+     <g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5"><rect x="40" y="45" width="320" height="170"/><path d="M200 45v170"/><circle cx="200" cy="130" r="24"/><rect x="40" y="88" width="48" height="84"/><rect x="312" y="88" width="48" height="84"/></g>
+     <g class="fov"><path d="M200 38 L150 150 L250 150 Z" fill="#fff" opacity=".1"/></g>
+     <g font-family="Questrial, sans-serif" font-size="12" text-anchor="middle">
+      <g class="cm" style="--d:.5s"><circle cx="190" cy="38" r="11" fill="#e0262b"/><text x="190" y="42" fill="#fff">1</text></g>
+      <g class="cm" style="--d:.6s"><circle cx="212" cy="38" r="11" fill="#e0262b"/><text x="212" y="42" fill="#fff">2</text></g>
+      <g class="cm" style="--d:.7s"><circle cx="88" cy="38" r="11" fill="#e0262b"/><text x="88" y="42" fill="#fff">3</text></g>
+      <g class="cm" style="--d:.8s"><circle cx="312" cy="38" r="11" fill="#e0262b"/><text x="312" y="42" fill="#fff">4</text></g>
+      <g class="cm" style="--d:.9s"><circle cx="150" cy="222" r="11" fill="#fff"/><text x="150" y="226" fill="#0e1726">5</text></g>
+      <g class="cm" style="--d:1s"><circle cx="250" cy="222" r="11" fill="#fff"/><text x="250" y="226" fill="#0e1726">6</text></g>
+      <g class="cm" style="--d:1.1s"><circle cx="28" cy="130" r="11" fill="#fff"/><text x="28" y="134" fill="#0e1726">7</text></g>
+      <g class="cm" style="--d:1.2s"><circle cx="372" cy="130" r="11" fill="#fff"/><text x="372" y="134" fill="#0e1726">8</text></g>
+      <g class="cm" style="--d:1.3s"><circle cx="200" cy="244" r="11" fill="#fff"/><text x="200" y="248" fill="#0e1726">9</text></g>
+      <g class="cm" style="--d:1.4s"><circle cx="140" cy="38" r="11" fill="#e0262b"/><text x="140" y="42" fill="#fff" font-size="11">10</text></g>
+      <g class="cm float" style="--d:1.5s"><rect x="252" y="92" width="30" height="8" rx="3" fill="url(#bg3)"/><path d="M246 90h10M278 90h10M251 90v4M283 90v4" stroke="#fff" stroke-width="2"/></g>
+     </g>
+    </svg>
+    <div class="legend"><span><b>1</b> Main Wide</span><span><b>2</b> Close-Up</span><span><b>3–4</b> 18-Yard Lines</span><span><b>5–6</b> Wireless Touchline</span><span><b>7–8</b> Behind Each Goal</span><span><b>9</b> Reverse Angle</span><span><b>10</b> Second High</span><span><b>+</b> Drone</span></div>
+   </div>
+   <div class="ai">
+    <div><i><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><b>Graphics That Run Themselves</b><span>AI-POWERED · FROM MATCH 1</span></div>
+    <div><i><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 9l3 2-3 2z"/></svg></i><b>AI Highlights &amp; Vertical Clips Within the Hour</b><span>AI-POWERED · FROM MATCH 1</span></div>
+    <div><i><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.5 16.5C11 13 9 9 12 9s4 0 4.5-1.5"/></svg></i><b>AI Player Tracking &amp; Heat Maps</b><span>AI-POWERED · MID-SEASON</span></div>
+   </div>
+  </div>
+ </div>
+
+ <p class="flowh rv" style="transition-delay:.45s">From Pitch to Screen · Every Venue Feeds One Central MCR</p>
+ <div class="flow rv" style="transition-delay:.55s">
+  <div class="fs4"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 11l6-3v8l-6-3"/></svg></i><div><b>Venue</b><span>10 cameras + drone, camera &amp; feed production</span></div></div>
+  <div class="fs4"><i><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 15.5a5 5 0 017 0"/><circle cx="12" cy="19" r="1.2"/></svg></i><div><b>Feed to MCR</b><span>Dedicated fibre with 4G backup</span></div></div>
+  <div class="fs4"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h4M7 11h7"/></svg></i><div><b>Central MCR</b><span>Live replays, graphics, commentary &amp; sound mix</span></div></div>
+  <div class="fs4"><i><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M10 8.5l4 2-4 2z"/></svg></i><div><b>Viewers</b><span>Live on DGO in Full HD, highlights within an hour</span></div></div>
+ </div>
+</section>
+
+<style>
+.crew{background:radial-gradient(60% 50% at 100% 0%,rgba(242,69,46,.14),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(139,92,246,.2),transparent 70%),var(--bg);padding:0 max(4vw,16px) clamp(18px,2.6vh,30px)}
+.crew .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.crew .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.crew .mini img{height:26px;width:auto}
+.crew h2{margin:clamp(14px,2.6vh,30px) 0 0;text-align:center;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.crew h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crew .tag{margin:10px 0 0;text-align:center;color:#c3cbdb;font-size:clamp(15px,1.3vw,18px)}
+.cgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.8vw,28px);margin-top:clamp(16px,2.6vh,30px);align-content:center;align-items:start}
+.cpanel{border-radius:20px;background:rgba(10,17,29,.78);border:1px solid var(--line);padding:clamp(14px,2vh,22px) clamp(16px,1.6vw,24px)}
+.cpanel h3{margin:0 0 4px;font-weight:400;font-size:clamp(19px,1.6vw,24px);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cpanel h3 b{font-weight:400;font-size:clamp(28px,2.6vw,40px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cpanel p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.cpanel summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px}
+.cpanel summary::-webkit-details-marker{display:none}
+.cpanel summary h3{grid-column:1}.cpanel summary p{grid-column:1;margin:0}
+.cpanel summary .chev{grid-column:2;grid-row:1/span 2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);position:relative;transition:transform .25s,background .2s}
+.cpanel summary .chev::before{content:"";position:absolute;left:50%;top:45%;width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translate(-50%,-50%) rotate(45deg)}
+.cpanel summary:hover .chev{background:rgba(255,255,255,.14)}
+.cpanel summary:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:10px}
+.cpanel[open] summary .chev{transform:rotate(180deg);background:var(--grad);border-color:transparent}
+.cpanel[open] summary{margin-bottom:12px}
+.cpanel .rows{animation:cdrop .3s ease}
+@keyframes cdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.chint{margin:0;text-align:center;color:var(--mute);font-size:13px}
+.rows{display:grid;gap:6px}
+.rows div{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:center;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:clamp(14px,1.1vw,16px);line-height:1.25}
+.rows div em{font-style:normal;display:grid;place-items:center;height:30px;border-radius:9px;background:var(--grad);font-size:15px}
+.rows div span small{display:block;color:var(--mute);font-size:12.5px}
+.rows.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cgrid>.cpanel{grid-column:span 3}
+.cgrid>.cpanel.sm{grid-column:span 2}
+.rows div em.dot{background:none;height:auto}
+.rows div em.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(233,79,208,.6)}
+.cpanel.sm .rows div{grid-template-columns:1.4em minmax(0,1fr)}
+@media (max-width:1000px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid>.cpanel,.cgrid>.cpanel.sm{grid-column:auto}}
+.cnote{margin:clamp(10px,1.8vh,18px) 0 0;text-align:center;color:var(--mute);font-size:14px}
+@media (max-width:1000px){.cgrid{grid-template-columns:minmax(0,1fr)}.rows.two{grid-template-columns:minmax(0,1fr)}}
+
+.crew{background:var(--bg2)}
+.crew .bgimg,.reel .bgimg{opacity:.18;animation:kb 28s ease-in-out infinite alternate}
+.crew::before,.reel::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 50% 55%,rgba(8,13,23,.25),rgba(8,13,23,.88)),linear-gradient(180deg,rgba(139,92,246,.16),transparent 45%,rgba(242,69,46,.12))}
+.crew>*:not(.bgimg),.reel>*:not(.bgimg){position:relative;z-index:2}
+.ubody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,20px);margin-top:clamp(14px,2.4vh,26px)}
+.units{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.unit{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(14px,2vh,18px) clamp(14px,1.3vw,18px);border-radius:18px;background:rgba(10,17,29,.82);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .3s,background .3s,transform .3s,opacity .7s ease,translate .7s ease}
+.unit:hover{border-color:rgba(233,79,208,.45);transform:translateY(-3px)}
+.unit:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.unit i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.07);transition:background .3s,box-shadow .3s}
+.unit i svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.unit b{font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1;margin-top:6px}
+.unit b small{font-size:.48em;color:#c3cbdb}
+.unit .ut{font-size:clamp(13.5px,1.05vw,15.5px);color:#c3cbdb;line-height:1.25}
+.unit[aria-selected=true]{background:rgba(139,92,246,.14);border-color:transparent}
+.unit[aria-selected=true] i{background:var(--grad);box-shadow:0 8px 24px rgba(233,79,208,.45)}
+.unit[aria-selected=true] .cnt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.unit[aria-selected=true]::before,.unit[aria-selected=true]::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--sa),transparent 0deg,transparent 250deg,rgba(139,92,246,.7) 300deg,#e94fd0 330deg,#fff 348deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:star 4s linear infinite;pointer-events:none}
+.unit[aria-selected=true]::after{filter:blur(5px);opacity:.7}
+.udetail{border-radius:22px;background:rgba(10,17,29,.82);border:1px solid var(--line);padding:clamp(14px,2.2vh,22px) clamp(16px,1.8vw,26px);min-height:clamp(290px,47vh,388px)}
+.upanel{display:none}
+.upanel.on{display:block}
+.uhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.uhead h3{margin:0;font-weight:400;font-size:clamp(19px,1.6vw,24px)}
+.uhead p{margin:0;color:var(--mute);font-size:14px}
+.rows.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.upanel.on .rows>div{animation:rowin .45s ease both}
+.upanel.on .rows>div:nth-child(2){animation-delay:.04s}.upanel.on .rows>div:nth-child(3){animation-delay:.08s}.upanel.on .rows>div:nth-child(4){animation-delay:.12s}.upanel.on .rows>div:nth-child(5){animation-delay:.16s}.upanel.on .rows>div:nth-child(6){animation-delay:.2s}.upanel.on .rows>div:nth-child(7){animation-delay:.24s}.upanel.on .rows>div:nth-child(8){animation-delay:.28s}.upanel.on .rows>div:nth-child(9){animation-delay:.32s}.upanel.on .rows>div:nth-child(10){animation-delay:.36s}.upanel.on .rows>div:nth-child(11){animation-delay:.4s}.upanel.on .rows>div:nth-child(12){animation-delay:.44s}.upanel.on .rows>div:nth-child(13){animation-delay:.48s}
+@keyframes rowin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rows div em.dot{background:none;height:auto}
+.rows div em.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(233,79,208,.6)}
+.udetail{display:flex;flex-direction:column}
+.upanel.on{display:flex;flex-direction:column;flex:1}
+.unote{margin:auto 0 0;padding-top:14px;display:flex;align-items:center;gap:10px;color:#dfe4ee;font-size:clamp(14px,1.1vw,16px)}
+.unote::before{content:"i";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:13px;font-style:italic}
+@media (max-width:1000px){.units{grid-template-columns:repeat(3,minmax(0,1fr))}.rows.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.rows.three{grid-template-columns:minmax(0,1fr)}}
+
+.reel{background:var(--bg2);padding:0 max(4vw,16px) clamp(18px,2.6vh,30px)}
+.reel .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.reel .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.reel .mini img{height:26px;width:auto}
+.reel h2{margin:clamp(14px,2.6vh,30px) 0 0;text-align:center;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.reel h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reel .tag{margin:10px 0 0;text-align:center;color:#c3cbdb;font-size:clamp(15px,1.3vw,18px)}
+.rgrid{flex:1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,1.8vw,28px);margin-top:clamp(16px,2.6vh,30px);align-items:center}
+.vbox{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}
+.vbox img{width:100%;height:100%;display:block;object-fit:cover}
+.offmsg{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:#c3cbdb;font-size:18px;background:#0a111d}
+.offmsg.on{display:grid}
+.vbox .pgm{position:absolute;right:12px;top:12px;display:flex;gap:6px;pointer-events:none}
+.vbox .pgm b{font-weight:400;font-size:12px;letter-spacing:.06em;padding:4px 9px;border-radius:4px;background:#e0262b;color:#fff}
+.vcap{margin:10px 0 0;color:var(--mute);font-size:13.5px}
+.chaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.chaps button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(10,17,29,.82);border:1px solid var(--line);color:#fff;font-size:clamp(13px,1vw,15px);line-height:1.2;transition:background .2s,border-color .2s}
+.chaps button i{grid-row:span 2;font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:13px}
+.chaps button small{color:var(--mute);font-size:11.5px}
+.chaps button:hover{border-color:rgba(255,255,255,.3)}
+.chaps button[aria-selected="true"]{border-color:transparent;background:linear-gradient(rgba(10,17,29,.88),rgba(10,17,29,.88)) padding-box,var(--grad) border-box;border:1px solid transparent}
+.chaps button[aria-selected="true"] i{background:var(--grad)}
+.chaps button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:700px){.chaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ailist{display:grid;gap:8px}
+.ailist div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:9px 12px;border-radius:14px;background:rgba(10,17,29,.82);border:1px solid var(--line)}
+.ailist i{grid-row:span 2;width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ailist b{font-weight:400;font-size:clamp(15px,1.2vw,17px)}
+.ailist span{font-size:12.5px;color:#c3cbdb}
+.ailist h3{margin:0 0 4px;font-weight:400;font-size:15px;color:var(--mute)}
+@media (max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="slide crew" id="crew" aria-label="A Grand NFL Requires a Dedicated Unit">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">A Grand NFL Requires a <span>Dedicated Unit</span></h2>
+ <p class="tag rv" style="transition-delay:.1s">Dedicated teams for broadcast, sponsors, events and strategy</p>
+ <div class="ubody">
+  <div class="units" role="tablist" aria-label="Teams" id="units">
+  <button class="unit rv" type="button" role="tab" aria-selected="true" data-u="crew" style="transition-delay:0.20s"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.9.2 5.5 2.4 5.5 5.8"/></svg></i><b><span class="cnt" data-n="27">27</span></b><span class="ut">Match-Day Crew</span></button>
+  <button class="unit rv" type="button" role="tab" aria-selected="false" data-u="eq" style="transition-delay:0.28s"><i><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/><circle cx="7.5" cy="12" r="2"/></svg></i><b><span class="cnt" data-n="10">10</span> <small>+ Drone</small></b><span class="ut">Equipment</span></button>
+  <button class="unit rv" type="button" role="tab" aria-selected="false" data-u="spon" style="transition-delay:0.36s"><i><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg></i><b><span class="cnt" data-n="7">7</span> <small>Roles</small></b><span class="ut">Sponsorship Management</span></button>
+  <button class="unit rv" type="button" role="tab" aria-selected="false" data-u="auc" style="transition-delay:0.44s"><i><svg viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-4 4M18.5 11.5l-4 4"/><path d="M10 12L3 19l2 2 7-7"/><path d="M13 21h8"/></svg></i><b><span class="cnt" data-n="4">4</span> <small>Roles</small></b><span class="ut">Auction &amp; Events</span></button>
+  <button class="unit rv" type="button" role="tab" aria-selected="false" data-u="cons" style="transition-delay:0.52s"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i><b><span class="cnt" data-n="2">2</span> <small>Roles</small></b><span class="ut">Consulting &amp; Strategy</span></button>
+  </div>
+  <div class="udetail rv" style="transition-delay:.6s" id="udetail">
+  <div class="upanel on" role="tabpanel" data-u="crew"><div class="uhead"><h3>Match-Day Crew</h3><p>Per match, one match at a time</p></div><div class="rows three">
+    <div><em>1</em><span>Director<small>Calls every camera and replay</small></span></div>
+    <div><em>1</em><span>Producer<small>Runs the show and the rundown</small></span></div>
+    <div><em>1</em><span>Production Manager<small>Crew, kit and schedule</small></span></div>
+    <div><em>1</em><span>Floor Manager<small>Pitch side and talent</small></span></div>
+    <div><em>7</em><span>Camera Operators<small>Main, close-up, 18-yard, touchline, goals</small></span></div>
+    <div><em>2</em><span>Replay Operators<small>4-angle replays and slow motion</small></span></div>
+    <div><em>2</em><span>Audio Engineers<small>Crowd, pitch and commentary mix</small></span></div>
+    <div><em>2</em><span>Graphics &amp; Match Scorer<small>Scores, names, stats live</small></span></div>
+    <div><em>2</em><span>Equipment Engineers<small>Cameras, power, cabling</small></span></div>
+    <div><em>2</em><span>Uplink Engineers<small>Fibre and 4G backup to DGO</small></span></div>
+    <div><em>3</em><span>Commentators &amp; Presenter<small>English and Nepali</small></span></div>
+    <div><em>1</em><span>Drone Pilot<small>Venue and match openers</small></span></div>
+    <div><em>2</em><span>Runners<small>Support across the venue</small></span></div>
+   </div><p class="unote">If two matches are played on the same day, a second crew and kit is added.</p></div>
+  <div class="upanel" role="tabpanel" data-u="eq"><div class="uhead"><h3>Equipment</h3><p>Cameras, plus everything behind them</p></div><div class="rows three">
+    <div><em>7</em><span>Broadcast Cameras<small>Operated, with long lenses on the main positions</small></span></div>
+    <div><em>3</em><span>Fixed &amp; Remote Cameras<small>Behind each goal and reverse angle</small></span></div>
+    <div><em>1</em><span>Drone<small>Aerial openers and venue shots</small></span></div>
+    <div><em>2</em><span>Video Mixers + Replay System<small>Main mixer with a spare, 4-channel replay server</small></span></div>
+    <div><em>1</em><span>Audio Mixer &amp; Intercom<small>Commentary, crowd mics, talkback for the crew</small></span></div>
+    <div><em>1</em><span>Live Graphics System<small>Scores, line-ups, stats, linked to the match scorer</small></span></div>
+    <div><em>2</em><span>AI Tracking Systems<small>Player tracking, heat maps, AR on the pitch</small></span></div>
+    <div><em>2</em><span>Encoder + Uplink<small>Main and backup, straight to DGO</small></span></div>
+    <div><em>2</em><span>Generator + UPS<small>The show stays on if venue power drops</small></span></div>
+   </div><p class="unote">Equipment to be added and made functional as per the final schedule.</p></div>
+  <div class="upanel" role="tabpanel" data-u="spon"><div class="uhead"><h3>Sponsorship Management</h3><p>Every sponsor looked after, start to finish</p></div><div class="rows three"><div><em class="dot"></em><span>Creative Head</span></div><div><em class="dot"></em><span>POC for Each Sponsor</span></div><div><em class="dot"></em><span>Inventory Manager</span></div><div><em class="dot"></em><span>Sponsor Deliverables Tracker</span></div><div><em class="dot"></em><span>Account Manager</span></div><div><em class="dot"></em><span>Placement Manager</span></div><div><em class="dot"></em><span>Logistics Manager</span></div></div><p class="unote">The number of people deployed depends on the number of sponsors and venues.</p></div>
+  <div class="upanel" role="tabpanel" data-u="auc"><div class="uhead"><h3>Auction &amp; Events</h3><p>Auction, launch and every event in between</p></div><div class="rows three"><div><em class="dot"></em><span>Event Lead</span></div><div><em class="dot"></em><span>Event Execution Unit</span></div><div><em class="dot"></em><span>Production &amp; Set Designers</span></div><div><em class="dot"></em><span>Sportainment Handler</span></div></div><p class="unote">Additional people to be mobilised based on the scale and detail of each event.</p></div>
+  <div class="upanel" role="tabpanel" data-u="cons"><div class="uhead"><h3>Consulting &amp; Strategy</h3><p>Guiding the league's growth</p></div><div class="rows three"><div><em class="dot"></em><span>Experienced Consultant</span></div><div><em class="dot"></em><span>Strategic Partners</span></div></div><p class="unote">Active conversations under way with 3 consulting firms from India, Spain and the UK.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide reel" id="reel" aria-label="See It Live: Match Graphics and AI">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">See It <span>Live</span></h2>
+ <p class="tag rv" style="transition-delay:.1s">Our match graphics and AI, shown on the 2025 final: Lalitpur City FC 2–1 Pokhara Thunders</p>
+ <div class="rgrid">
+  <div class="rv" style="transition-delay:.2s">
+   <div class="vbox"><img id="reelImg" src="reel-1-prematch.webp" alt="NFL match graphics and AI demo" decoding="async"><div class="pgm"><b>DEMO</b></div><div class="offmsg" id="offmsg">This part plays in the online version</div></div>
+   <div class="chaps" role="tablist" aria-label="Jump to a part of the demo">
+    <button type="button" role="tab" aria-selected="true" data-src="reel-1-prematch.webp" data-ms="23600"><i>1</i>Pre-Match<small>Opener, line-ups, form</small></button>
+    <button type="button" role="tab" aria-selected="false" data-src="reel-2-live.webp" data-ms="37000"><i>2</i>Live Match<small>Score, goals, cards, VAR</small></button>
+    <button type="button" role="tab" aria-selected="false" data-src="reel-3-post.webp" data-ms="13000"><i>3</i>Full Time<small>Result, table, next match</small></button>
+    <button type="button" role="tab" aria-selected="false" data-src="reel-4-ai.webp" data-ms="80600"><i>4</i>AI &amp; AR<small>Line-ups on the pitch, tracking</small></button>
+   </div>
+   <p class="vcap">Click a part to jump straight to it. It plays through all four parts on its own.</p>
+  </div>
+  <div class="ailist rv" style="transition-delay:.3s">
+   <h3>AI on the Pitch</h3>
+   <div><i>01</i><b>Player Tracking</b><span>Every player found and followed from one high camera</span></div>
+   <div><i>02</i><b>Distance &amp; Speed</b><span>Metres run and sprint speed, live</span></div>
+   <div><i>03</i><b>Heat Maps</b><span>Where a player or team has been, drawn on the grass</span></div>
+   <div><i>04</i><b>Offside Line</b><span>Drawn from the last defender for replays</span></div>
+   <div><i>05</i><b>Team Shape &amp; Zones</b><span>Gaps between lines, territory by third</span></div>
+   <div><i>06</i><b>Trails &amp; Passes</b><span>Runs and passing lines traced behind the move</span></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{const img=document.getElementById('reelImg');if(!img)return;const om=document.getElementById('offmsg');img.addEventListener('error',()=>om.classList.add('on'));img.addEventListener('load',()=>om.classList.remove('on'));const bs=[...document.querySelectorAll('.chaps button')];let i=0,t=null;
+const go=(k,user)=>{i=(k+bs.length)%bs.length;bs.forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));
+ const src=bs[i].dataset.src;img.src='';img.src=src;clearTimeout(t);t=setTimeout(()=>go(i+1,true),+bs[i].dataset.ms);};
+bs.forEach((b,j)=>b.addEventListener('click',()=>go(j,true)));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&t===null)go(0,false);});},{threshold:.3});io.observe(img);
+bs.slice(1).forEach(b=>{const p=new Image();p.decoding='async';setTimeout(()=>{p.src=b.dataset.src},4000);});})();
+</script>
+
+<style>
+.events{background:var(--bg2);padding:0 max(4vw,16px) clamp(18px,2.6vh,30px)}
+.events .bgimg{background-image:url("events-bg.webp");background-position:center 62%;opacity:.6;animation:kb 28s ease-in-out infinite alternate}
+.events::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(80% 70% at 50% 55%,rgba(8,13,23,.25),rgba(8,13,23,.75)),linear-gradient(180deg,rgba(139,92,246,.14),transparent 45%,rgba(242,69,46,.12))}
+.events>*:not(.bgimg){position:relative;z-index:2}
+.events .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.events .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.events .mini img{height:26px;width:auto}
+.events h2{margin:clamp(14px,2.6vh,30px) 0 0;text-align:center;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.04}
+.events h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.egrid{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(14px,1.8vw,28px);margin-top:clamp(14px,2.4vh,28px);align-items:start;align-content:center}
+.etabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.etab{font:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:all .3s}
+.etab.on{background:var(--grad);border-color:transparent;box-shadow:0 8px 24px rgba(233,79,208,.35)}
+.etab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.stage4{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}
+.plan{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.plan.on{opacity:1}
+.plan .ep{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease var(--d),transform .5s cubic-bezier(.3,1.6,.5,1) var(--d)}
+.slide.in .plan.on .ep{opacity:1;transform:none}
+.plan .led{animation:ledg 3s ease-in-out infinite}
+@keyframes ledg{50%{filter:brightness(1.6)}}
+.plan .route{stroke-dashoffset:1;stroke-dasharray:1;transition:stroke-dashoffset 1.6s ease .4s}
+.slide.in .plan.on .route{stroke-dashoffset:0}
+.ecap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ecap b{font-weight:400;font-size:clamp(17px,1.4vw,20px)}.ecap span{color:#c3cbdb;font-size:14px}
+.estd{border-radius:18px;background:rgba(10,17,29,.72);border:1px solid var(--line);padding:clamp(14px,2vh,22px) clamp(16px,1.6vw,22px)}
+.estd h3{margin:0 0 4px;font-weight:400;font-size:clamp(19px,1.6vw,24px)}
+.estd p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.estd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.estd li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:clamp(14px,1.15vw,16px)}
+.estd li i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center}
+.estd li svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1000px){.egrid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.plan .ep{opacity:1;transform:none}.plan .route{stroke-dashoffset:0}}
+</style>
+
+<section class="slide events" id="events" aria-label="Standard of Events">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">Standard of <span>Events</span></h2>
+
+ <div class="egrid">
+  <div class="rv" style="transition-delay:.15s">
+   <div class="etabs" id="etabs"><button class="etab on" type="button" data-i="0">Player Auction</button><button class="etab" type="button" data-i="1">Season Launch</button><button class="etab" type="button" data-i="2">Promotional Events</button></div>
+   <div class="stage4" id="stage4">
+    <svg viewBox="0 0 640 360" class="plan on" data-t="Player Auction" data-c="Live auction show with 10 club tables, purse screens and full broadcast"><defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#e94fd0"/><stop offset="1" stop-color="#f2452e"/></linearGradient></defs><rect width="640" height="360" fill="#0c1526"/><rect width="640" height="360" fill="url(#gp)"/>
+<g class="ep" style="--d:.1s"><rect x="160" y="22" width="320" height="16" rx="3" fill="url(#eg)" class="led"/><text x="320" y="34" text-anchor="middle" font-size="10" fill="#fff" font-family="Questrial, sans-serif">LED WALL</text></g>
+<g class="ep" style="--d:.2s"><rect x="140" y="42" width="360" height="66" rx="8" fill="#1b2540" stroke="rgba(255,255,255,.15)"/><rect x="296" y="58" width="48" height="30" rx="5" fill="url(#eg)"/><text x="320" y="104" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">STAGE · AUCTIONEER</text></g>
+<g class="ep" style="--d:.3s"><rect x="80" y="48" width="46" height="34" rx="4" fill="#2d3b5e" stroke="#e94fd0"/><text x="103" y="96" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">PURSE</text><rect x="514" y="48" width="46" height="34" rx="4" fill="#2d3b5e" stroke="#e94fd0"/><text x="537" y="96" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">PURSE</text></g>
+<g class="ep" style="--d:0.50s"><rect x="118" y="150" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="146" y="167" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 1</text></g><g class="ep" style="--d:0.56s"><rect x="208" y="150" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="236" y="167" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 2</text></g><g class="ep" style="--d:0.62s"><rect x="298" y="150" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="326" y="167" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 3</text></g><g class="ep" style="--d:0.68s"><rect x="388" y="150" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="416" y="167" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 4</text></g><g class="ep" style="--d:0.74s"><rect x="478" y="150" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="506" y="167" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 5</text></g><g class="ep" style="--d:0.80s"><rect x="118" y="205" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="146" y="222" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 6</text></g><g class="ep" style="--d:0.86s"><rect x="208" y="205" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="236" y="222" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 7</text></g><g class="ep" style="--d:0.92s"><rect x="298" y="205" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="326" y="222" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 8</text></g><g class="ep" style="--d:0.98s"><rect x="388" y="205" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="416" y="222" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 9</text></g><g class="ep" style="--d:1.04s"><rect x="478" y="205" width="56" height="26" rx="6" fill="#241a4a" stroke="url(#eg)"/><text x="506" y="222" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">Club 10</text></g>
+<g class="ep" style="--d:1.2s"><rect x="230" y="296" width="180" height="28" rx="6" fill="#1b2540" stroke="rgba(255,255,255,.2)"/><text x="320" y="345" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">MEDIA RISER · BROADCAST</text></g>
+<g class="ep" style="--d:1.3s"><circle cx="270" cy="310" r="7" fill="#e0262b"/><path d="M267 308h4v4h-4zM271 310l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.35s"><circle cx="320" cy="310" r="7" fill="#e0262b"/><path d="M317 308h4v4h-4zM321 310l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.4s"><circle cx="370" cy="310" r="7" fill="#e0262b"/><path d="M367 308h4v4h-4zM371 310l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.45s"><circle cx="60" cy="130" r="7" fill="#e0262b"/><path d="M57 128h4v4h-4zM61 130l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.5s"><circle cx="580" cy="130" r="7" fill="#e0262b"/><path d="M577 128h4v4h-4zM581 130l3-2v4z" fill="#fff"/></g>
+<g class="ep" style="--d:1.0s" fill="rgba(255,255,255,.28)"><circle cx="40" cy="260" r="3"/><circle cx="52" cy="260" r="3"/><circle cx="64" cy="260" r="3"/><circle cx="76" cy="260" r="3"/><circle cx="88" cy="260" r="3"/><circle cx="100" cy="260" r="3"/><circle cx="112" cy="260" r="3"/><circle cx="124" cy="260" r="3"/><circle cx="40" cy="272" r="3"/><circle cx="52" cy="272" r="3"/><circle cx="64" cy="272" r="3"/><circle cx="76" cy="272" r="3"/><circle cx="88" cy="272" r="3"/><circle cx="100" cy="272" r="3"/><circle cx="112" cy="272" r="3"/><circle cx="124" cy="272" r="3"/><circle cx="40" cy="284" r="3"/><circle cx="52" cy="284" r="3"/><circle cx="64" cy="284" r="3"/><circle cx="76" cy="284" r="3"/><circle cx="88" cy="284" r="3"/><circle cx="100" cy="284" r="3"/><circle cx="112" cy="284" r="3"/><circle cx="124" cy="284" r="3"/><circle cx="40" cy="296" r="3"/><circle cx="52" cy="296" r="3"/><circle cx="64" cy="296" r="3"/><circle cx="76" cy="296" r="3"/><circle cx="88" cy="296" r="3"/><circle cx="100" cy="296" r="3"/><circle cx="112" cy="296" r="3"/><circle cx="124" cy="296" r="3"/></g><g class="ep" style="--d:1.05s" fill="rgba(255,255,255,.28)"><circle cx="510" cy="260" r="3"/><circle cx="522" cy="260" r="3"/><circle cx="534" cy="260" r="3"/><circle cx="546" cy="260" r="3"/><circle cx="558" cy="260" r="3"/><circle cx="570" cy="260" r="3"/><circle cx="582" cy="260" r="3"/><circle cx="594" cy="260" r="3"/><circle cx="510" cy="272" r="3"/><circle cx="522" cy="272" r="3"/><circle cx="534" cy="272" r="3"/><circle cx="546" cy="272" r="3"/><circle cx="558" cy="272" r="3"/><circle cx="570" cy="272" r="3"/><circle cx="582" cy="272" r="3"/><circle cx="594" cy="272" r="3"/><circle cx="510" cy="284" r="3"/><circle cx="522" cy="284" r="3"/><circle cx="534" cy="284" r="3"/><circle cx="546" cy="284" r="3"/><circle cx="558" cy="284" r="3"/><circle cx="570" cy="284" r="3"/><circle cx="582" cy="284" r="3"/><circle cx="594" cy="284" r="3"/><circle cx="510" cy="296" r="3"/><circle cx="522" cy="296" r="3"/><circle cx="534" cy="296" r="3"/><circle cx="546" cy="296" r="3"/><circle cx="558" cy="296" r="3"/><circle cx="570" cy="296" r="3"/><circle cx="582" cy="296" r="3"/><circle cx="594" cy="296" r="3"/></g>
+<text x="82" y="318" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">GUESTS</text><text x="552" y="318" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">GUESTS</text>
+<g class="ep" style="--d:1.6s"><rect x="14" y="40" width="10" height="200" rx="3" fill="#3a2a66"/><rect x="616" y="40" width="10" height="200" rx="3" fill="#3a2a66"/></g><text x="19" y="256" text-anchor="middle" font-size="8" fill="#9aa6bd" font-family="Questrial, sans-serif">SPONSOR</text><text x="621" y="256" text-anchor="middle" font-size="8" fill="#9aa6bd" font-family="Questrial, sans-serif">SPONSOR</text>
+</svg>
+    <svg viewBox="0 0 640 360" class="plan" data-t="Season Launch" data-c="Trophy reveal, kit launch runway and a show-grade stage"><defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#e94fd0"/><stop offset="1" stop-color="#f2452e"/></linearGradient></defs><rect width="640" height="360" fill="#0c1526"/><rect width="640" height="360" fill="url(#gp)"/>
+<g class="ep" style="--d:.1s"><rect x="150" y="22" width="340" height="16" rx="3" fill="url(#eg)" class="led"/><text x="320" y="34" text-anchor="middle" font-size="10" fill="#fff" font-family="Questrial, sans-serif">LED WALL</text></g>
+<g class="ep" style="--d:.2s"><rect x="130" y="42" width="380" height="72" rx="8" fill="#1b2540" stroke="rgba(255,255,255,.15)"/><text x="320" y="82" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">MAIN STAGE · HOSTS &amp; PERFORMANCE</text></g>
+<g class="ep" style="--d:.35s"><rect x="300" y="114" width="40" height="120" fill="#241a4a" stroke="url(#eg)"/><text x="320" y="174" text-anchor="middle" font-size="10" fill="#fff" font-family="Questrial, sans-serif" transform="rotate(-90 320 174)">KIT LAUNCH RUNWAY</text></g>
+<g class="ep float" style="--d:.5s"><circle cx="320" cy="256" r="24" fill="#1b2540" stroke="url(#eg)" stroke-width="2"/><path d="M311 246h18v6a9 9 0 01-18 0z M316 262h8v4h-8z" fill="url(#eg)"/><text x="320" y="296" text-anchor="middle" font-size="10" fill="#fff" font-family="Questrial, sans-serif">TROPHY REVEAL</text></g>
+<g class="ep spark" style="--d:.6s"><path d="M140 36l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></g><g class="ep spark s2" style="--d:.65s"><path d="M500 36l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></g>
+<text x="160" y="128" text-anchor="middle" font-size="9" fill="#9aa6bd" font-family="Questrial, sans-serif">CO₂ / PYRO</text><text x="480" y="128" text-anchor="middle" font-size="9" fill="#9aa6bd" font-family="Questrial, sans-serif">CO₂ / PYRO</text>
+<g class="ep" style="--d:0.8s" fill="rgba(255,255,255,.28)"><circle cx="150" cy="150" r="3"/><circle cx="162" cy="150" r="3"/><circle cx="174" cy="150" r="3"/><circle cx="186" cy="150" r="3"/><circle cx="198" cy="150" r="3"/><circle cx="210" cy="150" r="3"/><circle cx="222" cy="150" r="3"/><circle cx="234" cy="150" r="3"/><circle cx="246" cy="150" r="3"/><circle cx="258" cy="150" r="3"/><circle cx="150" cy="162" r="3"/><circle cx="162" cy="162" r="3"/><circle cx="174" cy="162" r="3"/><circle cx="186" cy="162" r="3"/><circle cx="198" cy="162" r="3"/><circle cx="210" cy="162" r="3"/><circle cx="222" cy="162" r="3"/><circle cx="234" cy="162" r="3"/><circle cx="246" cy="162" r="3"/><circle cx="258" cy="162" r="3"/><circle cx="150" cy="174" r="3"/><circle cx="162" cy="174" r="3"/><circle cx="174" cy="174" r="3"/><circle cx="186" cy="174" r="3"/><circle cx="198" cy="174" r="3"/><circle cx="210" cy="174" r="3"/><circle cx="222" cy="174" r="3"/><circle cx="234" cy="174" r="3"/><circle cx="246" cy="174" r="3"/><circle cx="258" cy="174" r="3"/><circle cx="150" cy="186" r="3"/><circle cx="162" cy="186" r="3"/><circle cx="174" cy="186" r="3"/><circle cx="186" cy="186" r="3"/><circle cx="198" cy="186" r="3"/><circle cx="210" cy="186" r="3"/><circle cx="222" cy="186" r="3"/><circle cx="234" cy="186" r="3"/><circle cx="246" cy="186" r="3"/><circle cx="258" cy="186" r="3"/><circle cx="150" cy="198" r="3"/><circle cx="162" cy="198" r="3"/><circle cx="174" cy="198" r="3"/><circle cx="186" cy="198" r="3"/><circle cx="198" cy="198" r="3"/><circle cx="210" cy="198" r="3"/><circle cx="222" cy="198" r="3"/><circle cx="234" cy="198" r="3"/><circle cx="246" cy="198" r="3"/><circle cx="258" cy="198" r="3"/></g><g class="ep" style="--d:0.85s" fill="rgba(255,255,255,.28)"><circle cx="374" cy="150" r="3"/><circle cx="386" cy="150" r="3"/><circle cx="398" cy="150" r="3"/><circle cx="410" cy="150" r="3"/><circle cx="422" cy="150" r="3"/><circle cx="434" cy="150" r="3"/><circle cx="446" cy="150" r="3"/><circle cx="458" cy="150" r="3"/><circle cx="470" cy="150" r="3"/><circle cx="482" cy="150" r="3"/><circle cx="374" cy="162" r="3"/><circle cx="386" cy="162" r="3"/><circle cx="398" cy="162" r="3"/><circle cx="410" cy="162" r="3"/><circle cx="422" cy="162" r="3"/><circle cx="434" cy="162" r="3"/><circle cx="446" cy="162" r="3"/><circle cx="458" cy="162" r="3"/><circle cx="470" cy="162" r="3"/><circle cx="482" cy="162" r="3"/><circle cx="374" cy="174" r="3"/><circle cx="386" cy="174" r="3"/><circle cx="398" cy="174" r="3"/><circle cx="410" cy="174" r="3"/><circle cx="422" cy="174" r="3"/><circle cx="434" cy="174" r="3"/><circle cx="446" cy="174" r="3"/><circle cx="458" cy="174" r="3"/><circle cx="470" cy="174" r="3"/><circle cx="482" cy="174" r="3"/><circle cx="374" cy="186" r="3"/><circle cx="386" cy="186" r="3"/><circle cx="398" cy="186" r="3"/><circle cx="410" cy="186" r="3"/><circle cx="422" cy="186" r="3"/><circle cx="434" cy="186" r="3"/><circle cx="446" cy="186" r="3"/><circle cx="458" cy="186" r="3"/><circle cx="470" cy="186" r="3"/><circle cx="482" cy="186" r="3"/><circle cx="374" cy="198" r="3"/><circle cx="386" cy="198" r="3"/><circle cx="398" cy="198" r="3"/><circle cx="410" cy="198" r="3"/><circle cx="422" cy="198" r="3"/><circle cx="434" cy="198" r="3"/><circle cx="446" cy="198" r="3"/><circle cx="458" cy="198" r="3"/><circle cx="470" cy="198" r="3"/><circle cx="482" cy="198" r="3"/></g><text x="204" y="226" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">VIP &amp; CLUB OWNERS</text><text x="428" y="226" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">VIP &amp; CLUB OWNERS</text>
+<g class="ep" style="--d:1.1s"><rect x="420" y="300" width="160" height="26" rx="6" fill="#1b2540" stroke="rgba(255,255,255,.2)"/><text x="500" y="344" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">MEDIA RISER</text></g>
+<g class="ep" style="--d:1.2s"><circle cx="460" cy="313" r="7" fill="#e0262b"/><path d="M457 311h4v4h-4zM461 313l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.25s"><circle cx="500" cy="313" r="7" fill="#e0262b"/><path d="M497 311h4v4h-4zM501 313l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.3s"><circle cx="540" cy="313" r="7" fill="#e0262b"/><path d="M537 311h4v4h-4zM541 313l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.35s"><circle cx="110" cy="180" r="7" fill="#e0262b"/><path d="M107 178h4v4h-4zM111 180l3-2v4z" fill="#fff"/></g><g class="ep" style="--d:1.4s"><circle cx="530" cy="180" r="7" fill="#e0262b"/><path d="M527 178h4v4h-4zM531 180l3-2v4z" fill="#fff"/></g>
+<g class="ep" style="--d:1.0s"><rect x="40" y="300" width="150" height="26" rx="6" fill="#3a2a66"/><text x="115" y="317" text-anchor="middle" font-size="10" fill="#fff" font-family="Questrial, sans-serif">STEP &amp; REPEAT</text></g><text x="115" y="344" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">RED CARPET ENTRY</text>
+</svg>
+    <svg viewBox="0 0 640 360" class="plan" data-t="Promotional Events" data-c="Trophy tour and fan zones across all 7 host cities"><defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#e94fd0"/><stop offset="1" stop-color="#f2452e"/></linearGradient></defs><rect width="640" height="360" fill="#0c1526"/><rect width="640" height="360" fill="url(#gp)"/>
+<path class="route" d="M70 200 L155 150 L240 215 L320 140 L400 205 L485 155 L570 195" fill="none" stroke="url(#eg)" stroke-width="3" stroke-dasharray="6 8" pathLength="1"/>
+<g class="ep" style="--d:0.60s"><path d="M70 200c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="70" cy="183" r="5" fill="#fff"/></g><g class="ep" style="--d:0.72s"><path d="M155 150c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="155" cy="133" r="5" fill="#fff"/></g><g class="ep" style="--d:0.84s"><path d="M240 215c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="240" cy="198" r="5" fill="#fff"/></g><g class="ep" style="--d:0.96s"><path d="M320 140c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="320" cy="123" r="5" fill="#fff"/></g><g class="ep" style="--d:1.08s"><path d="M400 205c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="400" cy="188" r="5" fill="#fff"/></g><g class="ep" style="--d:1.20s"><path d="M485 155c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="485" cy="138" r="5" fill="#fff"/></g><g class="ep" style="--d:1.32s"><path d="M570 195c-12-14-12-30 0-30s12 16 0 30z" fill="url(#eg)"/><circle cx="570" cy="178" r="5" fill="#fff"/></g>
+<g class="ep float" style="--d:.3s"><circle cx="320" cy="62" r="30" fill="#1b2540" stroke="url(#eg)" stroke-width="2"/><path d="M309 50h22v8a11 11 0 01-22 0z M315 70h10v5h-10z" fill="url(#eg)"/></g>
+<text x="320" y="112" text-anchor="middle" font-size="12" fill="#fff" font-family="Questrial, sans-serif">TROPHY TOUR · 7 HOST CITIES</text>
+<g class="ep" style="--d:1.5s"><rect x="60" y="270" width="150" height="54" rx="10" fill="#1b2540" stroke="rgba(255,255,255,.15)"/><text x="135" y="294" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">FAN ZONES</text><text x="135" y="310" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">Matchday activations</text></g>
+<g class="ep" style="--d:1.6s"><rect x="245" y="270" width="150" height="54" rx="10" fill="#1b2540" stroke="rgba(255,255,255,.15)"/><text x="320" y="294" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">MEET THE PLAYERS</text><text x="320" y="310" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">Clubs &amp; communities</text></g>
+<g class="ep" style="--d:1.7s"><rect x="430" y="270" width="150" height="54" rx="10" fill="#1b2540" stroke="rgba(255,255,255,.15)"/><text x="505" y="294" text-anchor="middle" font-size="11" fill="#fff" font-family="Questrial, sans-serif">SPONSOR ACTIVATIONS</text><text x="505" y="310" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Questrial, sans-serif">On-ground brand moments</text></g>
+</svg>
+   </div>
+   <div class="ecap"><b id="ect">Player Auction</b><span id="ecc">Live auction show with 10 club tables, purse screens and full broadcast</span></div>
+  </div>
+
+  <div class="estd rv" style="transition-delay:.3s">
+   <h3>One Standard, Every Event</h3>
+   <p>What NFL can expect from each DGO-run event</p>
+   <ul><li class="rv" style="transition-delay:0.35s"><i><svg viewBox="0 0 24 24"><path d="M2 6h20v11H2z"/><path d="M8 21h8M12 17v4"/></svg></i>Show-Grade Stage &amp; LED Walls</li><li class="rv" style="transition-delay:0.43s"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 11l6-3v8l-6-3"/></svg></i>Live Multi-Camera on DGO</li><li class="rv" style="transition-delay:0.51s"><i><svg viewBox="0 0 24 24"><path d="M4 4h16v10H4z"/><path d="M8 14v6M16 14v6M8 8h8"/></svg></i>Sponsor Branding Throughout</li><li class="rv" style="transition-delay:0.59s"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7h3l2-3h8l2 3h3v12H3z"/></svg></i>Media &amp; Press Zone</li><li class="rv" style="transition-delay:0.67s"><i><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 013 3v6a3 3 0 01-6 0V5a3 3 0 013-3z"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></i>Professional Hosts &amp; Show Flow</li><li class="rv" style="transition-delay:0.75s"><i><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 9l3 2-3 2z"/></svg></i>Social-First Content, Same Day</li></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.models{background:radial-gradient(55% 45% at 100% 0%,rgba(242,69,46,.14),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(139,92,246,.2),transparent 70%),var(--bg);padding:0 max(4vw,16px) clamp(20px,3vh,36px)}
+.models .bgimg{opacity:.18;animation:kb 28s ease-in-out infinite alternate}
+.models::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 50% 55%,rgba(8,13,23,.25),rgba(8,13,23,.88)),linear-gradient(180deg,rgba(139,92,246,.14),transparent 45%,rgba(242,69,46,.12))}
+.models>*:not(.bgimg){position:relative;z-index:2}
+.models .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.models .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.models .mini img{height:26px;width:auto}
+.models h2{margin:clamp(26px,5vh,56px) 0 0;text-align:center;font-weight:400;font-size:clamp(34px,4.4vw,64px);line-height:1.04}
+.models h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mgrid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:clamp(12px,1.6vw,24px);row-gap:0;margin-top:clamp(18px,3.4vh,40px);align-content:center;max-height:520px}
+.mc{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:clamp(14px,2.2vh,22px);align-content:start;padding:clamp(18px,2.4vh,28px) clamp(16px,1.6vw,26px);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,opacity .35s ease}
+@property --sa{syntax:"<angle>";inherits:false;initial-value:0deg}
+.mc::before,.mc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--sa),transparent 0deg,transparent 250deg,rgba(139,92,246,.7) 300deg,#e94fd0 330deg,#fff 348deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:star 5s linear infinite;animation-delay:var(--sd,0s);pointer-events:none}
+.mc::after{filter:blur(6px);opacity:.8;padding:3px}
+@keyframes star{to{--sa:360deg}}
+.mc:hover{transform:translateY(-6px);border-color:rgba(233,79,208,.55);box-shadow:0 20px 56px rgba(139,92,246,.25)}
+.mc:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mgrid.focus .mc{opacity:.35}.mgrid.focus .mc.on{opacity:1;transform:translateY(-8px) scale(1.03);border-color:#e94fd0;box-shadow:0 24px 70px rgba(233,79,208,.35)}
+.mh{display:flex;align-items:center;gap:14px}
+.mh .lt{flex:none;width:clamp(48px,4vw,60px);aspect-ratio:1;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:clamp(24px,2.2vw,32px);box-shadow:0 10px 30px rgba(233,79,208,.35)}
+.mh h3{margin:0;font-weight:400;font-size:clamp(20px,1.8vw,27px);line-height:1.15}
+.scope small,.mech small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.pis{display:flex;gap:6px;flex-wrap:wrap}
+.pi{width:clamp(34px,2.8vw,42px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.03)}
+.pi svg{width:52%;height:52%;stroke:rgba(255,255,255,.35);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pi.on{border:0;background:var(--grad);box-shadow:0 4px 14px rgba(233,79,208,.35);transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s;transition-delay:calc(.4s + var(--k) * .08s)}
+.pi.on svg{stroke:#fff}
+.slide.in .pi.on{transform:none;opacity:1}
+.scope b{display:block;font-weight:400;font-size:15px;margin-top:8px}
+.mech{padding-top:14px;border-top:1px solid var(--line);align-self:start}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px;margin-top:8px}
+.meter .tr{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter .tr i{display:block;height:100%;width:0;border-radius:5px;background:var(--grad);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .8s}
+.slide.in .meter .tr i{width:var(--w)}
+.meter em{font-style:normal;color:var(--mute);white-space:nowrap}
+.capfig{display:flex;align-items:flex-end;gap:14px;margin-top:10px}
+.capbar{position:relative;width:64px;height:96px;border-radius:8px 8px 4px 4px;overflow:hidden;background:rgba(255,255,255,.06);flex:none}
+.capbar .base{position:absolute;left:0;right:0;bottom:0;height:62%;background:#5b3aa8}
+.capbar .over{position:absolute;left:0;right:0;bottom:62%;height:38%;background:repeating-linear-gradient(135deg,#e94fd0 0 7px,#f2452e 7px 14px)}
+.capbar::after{content:"";position:absolute;left:-4px;right:-4px;bottom:62%;border-top:2px dashed #fff}
+.capleg{display:grid;gap:6px;font-size:14px}
+.capleg span{display:flex;align-items:center;gap:8px}
+.capleg i{width:12px;height:12px;border-radius:3px;flex:none}
+.ts{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:15px}
+.ts .cup{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.ts .cup svg{width:24px;height:24px;fill:#e0262b;stroke:#e0262b;stroke-width:1.5;stroke-linejoin:round}
+.ts em{font-style:normal;color:var(--mute);display:block;font-size:13px}
+.mgrid.solo{grid-template-columns:minmax(0,1160px);grid-template-rows:auto;justify-content:center;max-height:none}
+.mc.solo{grid-row:auto;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:default;padding:clamp(28px,5vh,56px) clamp(20px,3vw,48px)}
+.mc.solo:hover{transform:none}
+.mc.solo h3{margin:0;font-weight:400;font-size:clamp(30px,3.4vw,50px);line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.msub{margin:10px 0 0;color:#c3cbdb;font-size:clamp(15px,1.3vw,19px)}
+.pgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);margin-top:clamp(26px,5vh,52px);width:100%}
+.pc{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:translateY(40px) scale(.85);filter:blur(10px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,1.4,.4,1),filter .7s ease;transition-delay:calc(.5s + var(--k) * .16s)}
+.slide.in .pc{opacity:1;transform:none;filter:none}
+.pc .pi{position:relative}
+.pc .pi::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #e94fd0;opacity:0}
+.slide.in .pc .pi::after{animation:burst 1s ease-out forwards;animation-delay:calc(.75s + var(--k) * .16s)}
+@keyframes burst{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.pc span{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(.85s + var(--k) * .16s)}
+.slide.in .pc span{opacity:1;transform:none}
+.pgrid{position:relative}
+.pgrid::before{content:"";position:absolute;left:7%;right:7%;top:calc(clamp(60px,6vw,88px) / 2);height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.5,0,.2,1) .5s;opacity:.6}
+.slide.in .pgrid::before{transform:scaleX(1)}
+.pc .pi{box-shadow:0 0 0 6px rgba(14,23,38,.95),0 8px 26px rgba(233,79,208,.4)}
+.pc .pi{width:clamp(60px,6vw,88px);transition:none!important;transform:none!important;opacity:1!important}
+.pc .pi svg{width:46%;height:46%}
+.pc span{font-size:clamp(13px,1.15vw,16px);line-height:1.25;text-wrap:balance}
+@media (max-width:900px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}.pgrid::before{display:none}}
+@media (max-width:520px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.why1{margin:clamp(18px,3.4vh,36px) auto 0;max-width:62ch;text-align:center;font-size:clamp(17px,1.6vw,23px);line-height:1.4;color:#dfe4ee;text-wrap:balance}
+.why1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.pc,.pc span{opacity:1;transform:none;filter:none}.pi.on{transform:none;opacity:1}.meter .tr i{width:var(--w)}}
+</style>
+
+<section class="slide models" id="models" aria-label="Proposed Commercial Model">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">Proposed <span>Commercial Model</span></h2>
+
+ <div class="mgrid solo" id="mgrid">
+  <div class="mc solo rv" style="transition-delay:.15s">
+   <h3>The Holistic Ownership</h3>
+   <p class="msub">DGO takes complete ownership of all 7 pillars</p>
+   <div class="pgrid"><div class="pc" style="--k:0"><i class="pi on" style="--k:0"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg></i><span>Sponsorship Management &amp; Brand Building</span></div><div class="pc" style="--k:1"><i class="pi on" style="--k:1"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17.5 8.5a5 5 0 010 7M20 6a8.5 8.5 0 010 12"/></svg></i><span>Marketing &amp; Promotions</span></div><div class="pc" style="--k:2"><i class="pi on" style="--k:2"><svg viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-4 4M18.5 11.5l-4 4"/><path d="M10 12L3 19l2 2 7-7"/><path d="M13 21h8"/></svg></i><span>Auction &amp; Events</span></div><div class="pc" style="--k:3"><i class="pi on" style="--k:3"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 6v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-6z"/><path d="M14 5v2M14 11v2M14 17v2"/></svg></i><span>Ticket Management</span></div><div class="pc" style="--k:4"><i class="pi on" style="--k:4"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="10" rx="1.5"/><path d="M7 14v7M17 14v7M3 21h18"/><path d="M7 8h6M7 11h10"/></svg></i><span>Venue Branding</span></div><div class="pc" style="--k:5"><i class="pi on" style="--k:5"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 15h4"/><path d="M4 21c2-3 3-1 4-2s1-3 3-2"/></svg></i><span>Media Rights Sales</span></div><div class="pc" style="--k:6"><i class="pi on" style="--k:6"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/><circle cx="7.5" cy="12" r="2"/></svg></i><span>Broadcast &amp; Production</span></div></div>
+  </div>
+  <p class="why1 rv" style="transition-delay:1.9s">One partner owning every pillar, from the first auction bid to the final whistle on every screen. <span>That's why DGO is the perfect partner for NFL.</span></p>
+ </div>
+</section>
+
+<style>
+.invest{background:var(--bg2);padding:0 max(4vw,16px) clamp(18px,2.6vh,30px)}
+.invest .bgimg{opacity:.16;animation:kb 28s ease-in-out infinite alternate}
+.invest::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 45% at 50% 34%,rgba(139,92,246,.22),transparent 70%),radial-gradient(80% 70% at 50% 55%,rgba(8,13,23,.25),rgba(8,13,23,.9))}
+.invest>*:not(.bgimg){position:relative;z-index:2}
+.invest .wtop{display:flex;justify-content:flex-end;padding:22px 0 0}
+.invest .mini{display:flex;align-items:center;gap:12px;color:var(--mute)}.invest .mini img{height:26px;width:auto}
+.invest h2{margin:clamp(14px,2.6vh,30px) 0 0;text-align:center;font-weight:400;font-size:clamp(32px,3.8vw,56px);line-height:1.04}
+.invest h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.4vh,36px);width:min(100%,1240px);margin:0 auto}
+.fee{text-align:center}
+.fee .lab{display:inline-flex;align-items:center;gap:10px;font-size:clamp(16px,1.5vw,21px);color:#dfe4ee;padding:7px 18px;border-radius:999px;border:1px solid rgba(233,79,208,.45);background:rgba(139,92,246,.14)}
+.fee .lab i{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px #e94fd0}
+.fee .big{display:flex;justify-content:center;align-items:baseline;gap:.22em;margin-top:clamp(6px,1.4vh,14px);line-height:.95;white-space:nowrap}
+.fee .big small{font-size:clamp(22px,2.4vw,36px);color:#c3cbdb}
+.fee .big b{font-weight:400;font-size:clamp(84px,11vw,170px);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;filter:drop-shadow(0 8px 40px rgba(233,79,208,.35))}
+.fee .big em{font-style:normal;font-size:clamp(26px,2.8vw,44px)}
+.fee p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.fee .big{transform-origin:50% 60%}
+.fee .big.breathe{animation:breathe 3.2s ease-in-out infinite}
+.fee .big.breathe b{animation:glowb 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes glowb{0%,100%{filter:drop-shadow(0 8px 28px rgba(233,79,208,.3))}50%{filter:drop-shadow(0 10px 64px rgba(233,79,208,.75))}}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.tile5{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:clamp(14px,2vh,20px) clamp(14px,1.4vw,20px);border-radius:18px;background:rgba(10,17,29,.82);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;transition-delay:calc(1.1s + var(--k) * .1s),calc(1.1s + var(--k) * .1s),0s,0s}
+.slide.in .tile5{opacity:1;transform:none}
+.tile5::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c)}
+.tile5 i{width:38px;height:38px;border-radius:11px;background:var(--c);display:grid;place-items:center;margin-bottom:4px}
+.tile5 i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile5 b{font-weight:400;font-size:clamp(26px,2.5vw,38px);line-height:1}
+.tile5 b small{font-size:.5em;color:#c3cbdb}
+.tile5 span{font-size:clamp(13px,1.05vw,15px);color:#c3cbdb;line-height:1.25}
+.tile5:hover{border-color:rgba(233,79,208,.5)}
+.tile5:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tile5.on{border-color:#e94fd0;box-shadow:0 14px 40px rgba(233,79,208,.3)}
+.totb{padding:clamp(14px,2vh,20px) clamp(16px,1.6vw,24px);border-radius:20px;background:rgba(10,17,29,.82);border:1px solid var(--line)}
+.totb .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.totb .row span{color:#dfe4ee;font-size:clamp(15px,1.3vw,19px)}
+.totb .row b{font-weight:400;font-size:clamp(26px,2.6vw,40px);white-space:nowrap}
+.totb .row b small{font-size:.55em;color:#c3cbdb}
+.bar6{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:12px;background:rgba(255,255,255,.05);gap:2px}
+.seg{display:flex;align-items:center;justify-content:center;width:0;height:100%;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;transition:width 1s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s;transition-delay:calc(1.6s + var(--d)),0s,0s}
+.seg em{font-style:normal}
+.seg.s0{background:var(--grad)}
+.slide.in .seg{width:var(--w)}
+.bar6.focus .seg{opacity:.3}.bar6.focus .seg.on{opacity:1;filter:brightness(1.3)}
+.share{margin:12px 0 0;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.share .hd{display:flex;align-items:center;gap:8px;color:#fff;font-size:15px;margin-right:6px;white-space:nowrap}
+.share .hd em{font-style:normal;color:var(--mute);font-size:13px}
+.share .wchip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid rgba(233,79,208,.45);color:#fff;font-size:15px;opacity:0;transform:translateY(8px);animation:chipin .45s ease forwards}
+.share .wchip i{width:7px;height:7px;border-radius:50%;background:var(--grad)}
+@keyframes chipin{to{opacity:1;transform:none}}
+@media (max-width:1000px){.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}.seg em{display:none}}
+@media (prefers-reduced-motion:reduce){.tile5{opacity:1;transform:none}.seg{width:var(--w)}}
+</style>
+
+<section class="slide invest" id="invest" aria-label="DGO × NFL In Numbers">
+ <div class="bgimg" aria-hidden="true"></div>
+ <div class="wtop rv"><span class="mini"><img src="dgo-logo.webp" alt="DGO"><span aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></span></div>
+ <h2 class="rv">DGO × NFL <span>In Numbers</span></h2>
+
+ <div class="nums">
+  <div class="fee rv" style="transition-delay:.15s">
+   <span class="lab"><i></i>Rights Fee to NFL</span>
+   <div class="big"><small>NPR</small><b id="feeN" data-fee="20.5">20.5</b><em>Crore</em></div>
+   <p>NPR 20,50,00,000, paid by DGO to the league</p>
+  </div>
+
+  <div class="five" id="five"><button class="tile5" type="button" data-s="1" data-items="Equipment Rentals|Comms &amp; Presenter|Shoulder Programming" style="--k:0;--c:#9b5cf0"><i><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/><circle cx="7.5" cy="12" r="2"/></svg></i><b>15 <small>Cr</small></b><span>Production &amp; Broadcast</span></button><button class="tile5" type="button" data-s="2" data-items="Perimeter &amp; LED Boards|Stadium Dressing|City Branding &amp; Hoardings" style="--k:1;--c:#7a4fd6"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="10" rx="1.5"/><path d="M7 14v7M17 14v7M3 21h18"/><path d="M7 8h6M7 11h10"/></svg></i><b>5 <small>Cr</small></b><span>Venue Branding</span></button><button class="tile5" type="button" data-s="3" data-items="Player Auction|Season Launch|Promotional Events" style="--k:2;--c:#5f43b8"><i><svg viewBox="0 0 24 24"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-4 4M18.5 11.5l-4 4"/><path d="M10 12L3 19l2 2 7-7"/><path d="M13 21h8"/></svg></i><b>5 <small>Cr</small></b><span>Auction &amp; Events</span></button><button class="tile5" type="button" data-s="4" data-items="Digital &amp; Social Campaigns|TV, Radio, Print &amp; Outdoor|On-Ground Activations" style="--k:3;--c:#4a3a9a"><i><svg viewBox="0 0 24 24"><path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17.5 8.5a5 5 0 010 7M20 6a8.5 8.5 0 010 12"/></svg></i><b>3 <small>Cr</small></b><span>Marketing &amp; Promotion</span></button><button class="tile5" type="button" data-s="5" data-items="Transport|Travel &amp; Accommodation|Venue Operations Support" style="--k:4;--c:#3a307c"><i><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h5l4 4v2h-9z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><b>2 <small>Cr</small></b><span>Logistics Management</span></button></div>
+
+  <div class="totb rv" style="transition-delay:1.5s">
+   <div class="row"><span>Total Investment by DGO</span><b>NPR 50.5 <small>Crore</small></b></div>
+   <div class="bar6" id="bar6"><span class="seg s0" data-s="0" style="--w:40.59%;--d:0s" title="Rights Fee to NFL · NPR 20.5 Cr · 41%"><em>Rights Fee 20.5</em></span><span class="seg" data-s="1" style="--w:29.70%;--d:0.15s;background:#9b5cf0" title="Production & Broadcast · NPR 15 Cr · 30%"><em>15</em></span><span class="seg" data-s="2" style="--w:9.90%;--d:0.30s;background:#7a4fd6" title="Venue Branding · NPR 5 Cr · 10%"><em>5</em></span><span class="seg" data-s="3" style="--w:9.90%;--d:0.45s;background:#5f43b8" title="Auction & Events · NPR 5 Cr · 10%"><em>5</em></span><span class="seg" data-s="4" style="--w:5.94%;--d:0.60s;background:#4a3a9a" title="Marketing & Promotion · NPR 3 Cr · 6%"></span><span class="seg" data-s="5" style="--w:3.96%;--d:0.75s;background:#3a307c" title="Logistics Management · NPR 2 Cr · 4%"></span></div>
+   <div class="share" id="share"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.fin{background:var(--bg2);align-items:center;justify-content:center;text-align:center;padding:40px max(4vw,16px)}
+.fin .bgimg{opacity:.5;animation:kb 28s ease-in-out infinite alternate}
+.fin::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(55% 50% at 50% 48%,rgba(8,13,23,.35),rgba(8,13,23,.92)),radial-gradient(40% 35% at 20% 10%,rgba(139,92,246,.28),transparent 70%),radial-gradient(40% 35% at 80% 90%,rgba(242,69,46,.2),transparent 70%)}
+.fin>*:not(.bgimg){position:relative;z-index:2}
+.fin .lockup{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,60px)}
+.fin .lockup img{height:clamp(64px,12vh,128px);width:auto;opacity:0}
+.fin .lockup .fx{font-size:clamp(40px,6vw,84px);color:var(--mute);line-height:1;opacity:0}
+.fin.in .lockup img:first-child{animation:fromL 1s cubic-bezier(.2,.8,.2,1) .2s both}
+.fin.in .lockup .fx{animation:pop .8s ease .7s both}
+.fin.in .lockup img:last-child{animation:fromR 1s cubic-bezier(.2,.8,.2,1) .2s both}
+.fin .halo{position:absolute;left:50%;top:50%;width:min(80vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(233,79,208,.25);pointer-events:none;z-index:1}
+.fin .halo.h2{width:min(60vw,640px);border-color:rgba(139,92,246,.3)}
+.fin.in .halo{animation:haloP 6s ease-in-out infinite}
+.fin.in .halo.h2{animation-delay:-3s}
+@keyframes haloP{0%,100%{transform:translate(-50%,-50%) scale(.96);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}}
+.fin h2{margin:clamp(28px,5vh,52px) auto 0;max-width:18ch;font-weight:400;font-size:clamp(36px,5vw,76px);line-height:1.04;text-wrap:balance}
+.fin h2 span{background:linear-gradient(90deg,#8b5cf6,#e94fd0 25%,#f2452e 50%,#e94fd0 75%,#8b5cf6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+.fin .ko{margin:14px 0 0;color:#c3cbdb;font-size:clamp(15px,1.4vw,19px)}
+.cta{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:clamp(24px,4.4vh,44px);padding:18px 34px;border:0;border-radius:999px;background:var(--grad);color:#fff;font:inherit;font-size:clamp(17px,1.5vw,21px);cursor:pointer;box-shadow:0 16px 50px rgba(233,79,208,.45);transition:transform .3s ease,box-shadow .3s ease}
+.cta::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid rgba(233,79,208,.6);animation:ring 2.4s ease-out infinite}
+.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 22px 70px rgba(233,79,208,.6)}
+.cta:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.cta svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fin .back{margin-top:18px;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.fin .back:hover{color:#fff}
+#confetti{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+@media (max-width:600px){.fin .lockup{gap:14px}.fin .lockup img{height:44px}.fin .lockup .fx{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.fin .lockup img,.fin .lockup .fx{opacity:1}}
+</style>
+
+<section class="slide fin" id="finale" aria-label="DGO and NFL, let's kick off">
+ <div class="bgimg" aria-hidden="true"></div>
+ <span class="halo" aria-hidden="true"></span><span class="halo h2" aria-hidden="true"></span>
+ <div class="lockup"><img src="dgo-logo.webp" alt="DGO"><span class="fx" aria-hidden="true">×</span><img src="nfl-logo.webp" alt="Nepal Football League"></div>
+ <h2 class="rv" style="transition-delay:1s">Let's Build the <span>Grand NFL</span> Together</h2>
+ <p class="ko rv" style="transition-delay:1.2s">Season 1 Kicks Off 13 February 2027</p>
+ <div class="rv" style="transition-delay:1.4s"><button class="cta" type="button" id="cta">Let's Kick Off<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+ <button class="back rv" type="button" data-go="opening" style="transition-delay:1.6s">Back to Start</button>
+ <canvas id="confetti" aria-hidden="true"></canvas>
+</section>
+
+</main>
+<script>
+{
+ const deck=document.getElementById('deck');
+ const cd=document.getElementById('cd');
+ const ko=new Date(2027,1,13,0,0,0);
+ const p=n=>String(n).padStart(2,'0');
+ const tick=()=>{
+  let s=Math.max(0,Math.floor((ko-new Date())/1000));
+  const d=Math.floor(s/86400);s%=86400;
+  const h=Math.floor(s/3600);s%=3600;
+  const m=Math.floor(s/60);s%=60;
+  cd.innerHTML=`${d}<em>days</em>${p(h)}<em>h</em>${p(m)}<em>m</em>${p(s)}<em>s</em>`;
+ };
+ tick();setInterval(tick,1000);
+
+ const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!still){
+  document.querySelectorAll('[data-to]').forEach(el=>{
+   const to=+el.dataset.to,t0=performance.now()+1500,dur=1400;
+   el.textContent='0';
+   const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur));el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};
+   requestAnimationFrame(step);
+  });
+ }
+
+ const fsBtn=document.getElementById('fs');
+ const toggleFs=()=>{
+  try{
+   if(document.fullscreenElement){document.exitFullscreen();}
+   else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{fsBtn.textContent='Full screen unavailable here';});}
+  }catch(e){fsBtn.textContent='Full screen unavailable here';}
+ };
+ fsBtn.addEventListener('click',toggleFs);
+ document.addEventListener('fullscreenchange',()=>{fsBtn.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
+
+ const slides=()=>[...deck.querySelectorAll('.slide')];
+ const go=dir=>{
+  const list=slides();const y=deck.scrollTop;
+  let i=list.findIndex(s=>s.offsetTop>=y-4);if(i<0)i=0;
+  const t=list[Math.min(list.length-1,Math.max(0,i+dir))];
+  t&&t.scrollIntoView({behavior:'smooth'});
+ };
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.go);t&&t.scrollIntoView({behavior:'smooth'});}));
+ const sw=document.getElementById('swipe');
+ if(sw){
+  const knob=sw.querySelector('.knob'),fill=sw.querySelector('.fill');
+  let drag=false,x0=0,cur=0;
+  const max=()=>sw.clientWidth-knob.offsetWidth-8;
+  const set=v=>{cur=Math.max(0,Math.min(max(),v));knob.style.transform=`translateX(${cur}px)`;fill.style.width=`${cur+64}px`;};
+  const done=()=>{sw.classList.add('snap');set(max());setTimeout(()=>{document.getElementById('build').scrollIntoView({behavior:'smooth'});},250);setTimeout(()=>{set(0);setTimeout(()=>sw.classList.remove('snap'),400);},1400);};
+  knob.addEventListener('pointerdown',e=>{drag=true;x0=e.clientX-cur;sw.classList.remove('snap');knob.setPointerCapture(e.pointerId);});
+  knob.addEventListener('pointermove',e=>{if(drag)set(e.clientX-x0);});
+  const up=()=>{if(!drag)return;drag=false;if(cur>max()*.8)done();else{sw.classList.add('snap');set(0);}};
+  knob.addEventListener('pointerup',up);knob.addEventListener('pointercancel',up);
+  knob.addEventListener('keydown',e=>{if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();done();}});
+ }
+ const stn=document.getElementById('stations');
+ if(stn){stn.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const on=b.classList.contains('on');stn.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));if(on){stn.classList.remove('focus');}else{b.classList.add('on');stn.classList.add('focus');}});}
+ const mg=document.getElementById('mgrid');
+ if(mg){mg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('mc')){e.preventDefault();e.stopPropagation();e.target.click();}});mg.addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;const on=b.classList.contains('on');mg.querySelectorAll('.mc').forEach(x=>x.classList.remove('on'));if(on)mg.classList.remove('focus');else{b.classList.add('on');mg.classList.add('focus');}});}
+ const mon=document.getElementById('mon');
+ if(mon){
+  const fr=[...mon.querySelectorAll(':scope>img')],tb=[...document.querySelectorAll('#thumbs .th')],pr=document.getElementById('prog'),ct=document.getElementById('capt'),cc=document.getElementById('capc');
+  let at=0,timer=null;
+  const show=i=>{at=(i+fr.length)%fr.length;fr.forEach((f,j)=>f.classList.toggle('on',j===at));tb.forEach((t,j)=>t.classList.toggle('on',j===at));ct.textContent=fr[at].dataset.t;cc.textContent=fr[at].dataset.c;pr.classList.remove('run');void pr.offsetWidth;pr.classList.add('run');};
+  const play=()=>{clearInterval(timer);timer=setInterval(()=>show(at+1),4000);};
+  tb.forEach((t,j)=>t.addEventListener('click',()=>{show(j);play();}));
+  show(0);play();
+ }
+ const st4=document.getElementById('stage4');
+ if(st4){
+  const pl=[...st4.querySelectorAll('.plan')],tb=[...document.querySelectorAll('#etabs .etab')],et=document.getElementById('ect'),ec=document.getElementById('ecc');
+  const showE=i=>{pl.forEach((p,j)=>p.classList.toggle('on',j===i));tb.forEach((t,j)=>t.classList.toggle('on',j===i));et.textContent=pl[i].dataset.t;ec.textContent=pl[i].dataset.c;};
+  tb.forEach((t,j)=>t.addEventListener('click',()=>showE(j)));
+ }
+ const fee=document.getElementById('feeN');
+ if(fee){
+  const invest=document.getElementById('invest'),big=fee.parentElement,to=+fee.dataset.fee;let raf=0,run=0;
+  const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count=()=>{
+   cancelAnimationFrame(raf);big.classList.remove('breathe');
+   if(still){fee.textContent=to.toFixed(1);return;}
+   const id=++run,t0=performance.now()+500,dur=1800;fee.textContent='0.0';
+   const step=now=>{if(id!==run)return;const k=Math.min(1,Math.max(0,(now-t0)/dur));fee.textContent=(to*(1-Math.pow(1-k,3))).toFixed(1);
+    if(k<1)raf=requestAnimationFrame(step);else big.classList.add('breathe');};
+   raf=requestAnimationFrame(step);
+  };
+  new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&(en.intersectionRatio>.5||en.intersectionRect.height>deck.clientHeight*.5))count();else if(!en.isIntersecting){run++;big.classList.remove('breathe');}}),{root:deck,threshold:[0,.5]}).observe(invest);
+ }
+ const five=document.getElementById('five'),bar6=document.getElementById('bar6'),share=document.getElementById('share');
+ if(five){
+  const segs=[...bar6.children],tiles=[...five.children],def=share.innerHTML;
+  five.addEventListener('click',e=>{const t=e.target.closest('.tile5');if(!t)return;const on=t.classList.contains('on');tiles.forEach(x=>x.classList.remove('on'));segs.forEach(x=>x.classList.remove('on'));
+   if(on){bar6.classList.remove('focus');share.innerHTML=def;return;}
+   t.classList.add('on');const sg=segs[+t.dataset.s];sg.classList.add('on');bar6.classList.add('focus');
+   const [nm,amt,pc]=sg.title.split(' · ');
+   share.innerHTML=`<span class="hd">${t.querySelector('span').textContent}<em>${amt} · ${pc}</em></span>`+t.dataset.items.split('|').map((x,i)=>`<span class="wchip" style="animation-delay:${i*.1}s"><i></i>${x}</span>`).join('');});
+ }
+ const cta=document.getElementById('cta'),cv=document.getElementById('confetti');
+ if(cta&&cv){
+  const ctx=cv.getContext('2d'),cols=['#8b5cf6','#e94fd0','#f2452e','#ffffff','#d42a2a'];let parts=[],anim=0;
+  const burst=()=>{
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+   const b=cta.getBoundingClientRect(),ox=b.left-r.left+b.width/2,oy=b.top-r.top+b.height/2;
+   for(let i=0;i<180;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;parts.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:6+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:0});}
+   if(!anim){const tick=()=>{ctx.clearRect(0,0,r.width,r.height);parts.forEach(p=>{p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,1-p.life/140);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});parts=parts.filter(p=>p.life<140&&p.y<r.height+40);if(parts.length)anim=requestAnimationFrame(tick);else{anim=0;ctx.clearRect(0,0,r.width,r.height);}};anim=requestAnimationFrame(tick);}
+  };
+  cta.addEventListener('click',burst);
+ }
+ const units=document.getElementById('units'),ud=document.getElementById('udetail');
+ if(units){
+  const tb=[...units.querySelectorAll('.unit')],pn=[...ud.querySelectorAll('.upanel')];
+  const pick=k=>{tb.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.u===k)));pn.forEach(p=>p.classList.toggle('on',p.dataset.u===k));};
+  units.addEventListener('click',e=>{const t=e.target.closest('.unit');if(t)pick(t.dataset.u);});
+  const crew=document.getElementById('crew');
+  new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||(en.intersectionRatio<.5&&en.intersectionRect.height<deck.clientHeight*.5))return;
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   units.querySelectorAll('.cnt').forEach((c,i)=>{const to=+c.dataset.n,t0=performance.now()+300+i*90,dur=1100;c.textContent='0';
+    const st=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur));c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);};requestAnimationFrame(st);});
+  }),{root:deck,threshold:[.5]}).observe(crew);
+ }
+ const dots=document.getElementById('dots');
+ slides().forEach(sl=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',sl.getAttribute('aria-label')||sl.id);b.addEventListener('click',()=>sl.scrollIntoView({behavior:'smooth'}));dots.appendChild(b);});
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&(en.intersectionRatio>.45||en.intersectionRect.height>deck.clientHeight*.5)){en.target.classList.add('in');const i=slides().indexOf(en.target);[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',String(i===j)));}});},{root:deck,threshold:[.1,.2,.3,.45,.6]});
+ slides().forEach(sl=>io.observe(sl));
+ document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='f'||e.key==='F'){toggleFs();}
+ });
+}
+</script>
+</body>
+</html>
